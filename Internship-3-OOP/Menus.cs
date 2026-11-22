@@ -7,19 +7,25 @@ namespace ClassHelpers
         public static string ReturnInput(string template)
         {
             Console.WriteLine(template);
-            Console.Write("Odabir: ");
+            Console.Write("Input: ");
             string option = Console.ReadLine();
             Console.WriteLine("");
             return option;
         }
-        public static string PrintStartMenu()
+        public static string PrintMainMenu()
         {
             string template = """
-                START MENU
+                MAIN MENU
 
-                1 - Login
+                1 - Quests
 
-                2 - Registration
+                2 - Reservations
+
+                3 - Rooms 
+
+                4 - Staff
+
+                5 - Leave Application 
 
                 """;
 

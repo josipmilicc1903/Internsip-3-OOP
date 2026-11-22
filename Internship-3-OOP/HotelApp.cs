@@ -14,7 +14,7 @@ internal class HotelApp
     {
         while (true)
         {
-            string input = Menus.PrintStartMenu();
+            string input = Menus.PrintMainMenu();
             switch (input)
             {
                 case ("1"):
@@ -23,7 +23,13 @@ internal class HotelApp
                 case ("2"):
                     break;
 
-                case ("0"):
+                case ("3"):
+                    break;
+
+                case ("4"):
+                    break;
+
+                case ("5"):
                     return;
 
                 default:
