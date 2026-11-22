@@ -6,7 +6,8 @@ namespace Internship_3_OOP
     {
         static void Main(string[] args)
         {
-            Console.WriteLine(ClassHelpers.Menus.PrintStartMenu());
+            var app = new HotelApp();
+            app.StartHotelApp();
         }
     }
 }
