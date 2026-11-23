@@ -2,15 +2,6 @@
 {
     internal static class Pages
     {
-        public static string ReturnInput(string template)
-        {
-            Console.WriteLine("\n\n\n");
-            Console.WriteLine(template);
-            Console.Write("Input: ");
-            string option = Console.ReadLine();
-            Console.WriteLine("");
-            return option;
-        }
         public static string PrintMainMenu()
         {
             string template = """
@@ -28,7 +19,7 @@
 
                 """;
 
-            string option = ReturnInput(template);
+            string option = InputHelpers.ReturnInput(template);
             return option;
         }
 
@@ -46,7 +37,7 @@
 
                 """;
 
-            string option = ReturnInput(template);
+            string option = InputHelpers.ReturnInput(template);
             return option;
         }
 

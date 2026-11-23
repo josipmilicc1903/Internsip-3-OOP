@@ -33,7 +33,7 @@ namespace Internship_3_OOP.Managments
                         return;
 
                     default:
-                        Console.WriteLine("Erorr, wrong input entered\n\n\n");
+                        Console.WriteLine("Error, wrong input entered\n\n\n");
                         break;
                 }
             }
@@ -42,17 +42,39 @@ namespace Internship_3_OOP.Managments
         public void RegisterUser()
         {
             var dataList = Pages.RegistrateUserPage();
-            if (IsVerifiedPassword(dataList[4], dataList[5]))
+            DateOnly birthDate;
+
+            if (!DateOnly.TryParse(dataList[2],out birthDate))
             {
-                
+                Console.WriteLine("\nError, wrong date format");
+                return;
             }
 
+            if (!Validators.IsVerifiedPassword(dataList[4], dataList[5]))
+            {
+                return;
+            }
 
-        }
-        public bool IsVerifiedPassword(string password1,string password2)
-        {
-            bool isTrue = password1 == password2 ? true : false;
-            return isTrue;
+            if (!InputHelpers.IsVerified("create", "user")){
+                return;
+            }
+
+            if (!Validators.IsOverAge(birthDate))
+            {
+                Console.WriteLine("\nError, User is underage");
+                return;
+            }
+
+            if (!Validators.IsValidEmail(dataList[3], _hotel.Users))
+            {
+                return;
+
+            }
+
+            _hotel.Users.Add(new User(dataList[1], dataList[2], birthDate, dataList[3], dataList[4]));
+            Console.WriteLine("\nUser succesfully created");
+            
+           
         }
 
     }
