@@ -2,12 +2,11 @@
 
 internal class HotelApp
 {
-    //class login
-    //class registration
-    //class hotel
+    //class hotel (reservation,rooms,users,staff...)
     //class manageShifts
     //class manageReservation
     //class manageRoom
+    //class favorites
     //static class Menus (not in hotelApp)
 
     public void StartHotelApp()

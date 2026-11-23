@@ -32,5 +32,23 @@ namespace ClassHelpers
             string option = ReturnInput(template);
             return option;
         }
+
+
+        public static string PrintQuestManagmentMenu()
+        {
+            string template = """
+                MAIN MENU
+
+                1 - Registration
+
+                2 - Log in
+
+                3 - Return to previous Menu
+
+                """;
+
+            string option = ReturnInput(template);
+            return option;
+        }
     }
 }
