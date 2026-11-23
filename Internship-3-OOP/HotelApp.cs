@@ -1,4 +1,4 @@
-﻿using Internship_3_OOP.ClassHelpers;
+﻿using Internship_3_OOP.Helpers.Pages;
 using Internship_3_OOP.Managments;
 using Internship_3_OOP.Models;
 
@@ -22,7 +22,7 @@ internal class HotelApp
     {
         while (true)
         {
-            string input = Menus.PrintMainMenu();
+            string input = Pages.PrintMainMenu();
             switch (input)
             {
                 case ("1"):
