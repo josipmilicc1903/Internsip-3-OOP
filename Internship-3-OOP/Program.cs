@@ -9,8 +9,7 @@ namespace Internship_3_OOP
     {
         static void Main(string[] args)
         {
-            Shift shift = new Shift(ShiftName.Day, DateOnly.FromDateTime(DateTime.Today), new List<int> { 1, 2, 4 });
-            Console.WriteLine(shift.ShiftDate);
+            Hotel hotel = new Hotel(new List<Room>(), new List<Reservation>(), new List<User>(), new List<Employee>(), new List<Shift>());
             //var app = new HotelApp();
             //app.StartHotelApp();
         }

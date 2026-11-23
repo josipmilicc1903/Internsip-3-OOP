@@ -4,7 +4,7 @@ namespace Models
 {
     internal class Room : Entity
     {
-        public int RoomNumber { get; set; }
+        public int RoomNumber { get; init; }
         public int Floor { get; init; }
 
         public RoomCategory Category { get; set; }

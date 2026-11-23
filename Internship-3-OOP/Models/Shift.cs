@@ -7,7 +7,7 @@ namespace Models
         public ShiftName ShiftName { get; init; }
 
         public DateOnly ShiftDate { get; init; }
-        public List<int> EmployeesId = new List<int>();
+        public List<int> EmployeesId { get; set; } = new List<int>();
 
         public Shift(ShiftName name, DateOnly shiftDate, List<int> employeeId)
         {
