@@ -1,6 +1,4 @@
-﻿
-
-namespace Internship_3_OOP.Helpers.Pages
+﻿namespace Internship_3_OOP.Helpers
 {
     internal static class Pages
     {

@@ -1,4 +1,4 @@
-using Internship_3_OOP.Helpers.Pages;
+using Internship_3_OOP.Helpers;
 using Internship_3_OOP.Models;
 
 
@@ -42,6 +42,10 @@ namespace Internship_3_OOP.Managments
         public void RegisterUser()
         {
             var dataList = Pages.RegistrateUserPage();
+            if (IsVerifiedPassword(dataList[4], dataList[5]))
+            {
+                
+            }
 
 
         }
