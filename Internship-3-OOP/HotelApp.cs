@@ -1,8 +1,9 @@
-﻿using ClassHelpers;
+﻿using Internship_3_OOP.ClassHelpers;
+using Internship_3_OOP.Managments;
+using Models;
 
 internal class HotelApp
 {
-    //class hotel (reservation,rooms,users,staff...)
     //class manageShifts
     //class manageReservation
     //class manageRoom

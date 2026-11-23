@@ -1,15 +1,15 @@
 ﻿
 
-using Enums;
+using Internship_3_OOP.Enums;
 
-namespace Models
+namespace Internship_3_OOP.Models
 {
     internal class Employee : Entity
     {
-        public string FirstName { get; set; }
-        public string Lastname { get; set; }
+        public string FirstName { get; init; }
+        public string Lastname { get; init; }
 
-        public DateOnly Birthdate { get; set; }
+        public DateOnly Birthdate { get; init; }
         public GenderType Gender { get; init; }
 
         public string JobType { get; set; }

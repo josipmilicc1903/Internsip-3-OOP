@@ -1,5 +1,5 @@
 ﻿
-namespace Enums
+namespace Internship_3_OOP.Enums
 {
     public enum ShiftName
     {

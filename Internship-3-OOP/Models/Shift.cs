@@ -1,6 +1,6 @@
-﻿using Enums;
+﻿using Internship_3_OOP.Enums;
 
-namespace Models
+namespace Internship_3_OOP.Models
 {
     internal class Shift : Entity
     {

@@ -1,6 +1,6 @@
-﻿using Enums;
+﻿using Internship_3_OOP.Enums;
 
-namespace Models
+namespace Internship_3_OOP.Models
 {
     internal class Reservation : Entity
     {
@@ -11,7 +11,7 @@ namespace Models
 
         public DateTime LeaveDate { get; set; }
 
-        int Price { get; set;  }
+        int Price { get; init;  }
 
         public ReservationStatus reservationStatus { get; set;}
 

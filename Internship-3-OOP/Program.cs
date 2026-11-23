@@ -1,7 +1,7 @@
 ﻿using System.Reflection.Metadata;
-using ClassHelpers;
-using Models;
-using Enums;
+using Internship_3_OOP.ClassHelpers;
+using Internship_3_OOP.Models;
+using Internship_3_OOP.Enums;
 
 namespace Internship_3_OOP
 {
@@ -9,9 +9,9 @@ namespace Internship_3_OOP
     {
         static void Main(string[] args)
         {
-            Hotel hotel = new Hotel(new List<Room>(), new List<Reservation>(), new List<User>(), new List<Employee>(), new List<Shift>());
-            //var app = new HotelApp();
-            //app.StartHotelApp();
+            var hotel = new Hotel(new List<Room>(), new List<Reservation>(), new List<User>(), new List<Employee>(), new List<Shift>());
+            var app = new HotelApp();
+            app.StartHotelApp();
         }
     }
 }

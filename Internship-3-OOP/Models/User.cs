@@ -1,6 +1,6 @@
 
 
-namespace Models
+namespace Internship_3_OOP.Models
 {
     internal class User : Entity
     {

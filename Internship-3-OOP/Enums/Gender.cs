@@ -1,8 +1,7 @@
-﻿namespace Enums
+﻿namespace Internship_3_OOP.Enums;
+
+public enum GenderType
 {
-    public enum GenderType
-    {
-        Male,
-        Female
-    }
+    Male,
+    Female
 }

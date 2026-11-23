@@ -1,6 +1,6 @@
 ﻿
 
-namespace ClassHelpers
+namespace Internship_3_OOP.ClassHelpers
 {
     internal static class Menus
     {
