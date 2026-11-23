@@ -4,15 +4,15 @@ using Enums;
 
 namespace Models
 {
-    internal class Employee
+    internal class Employee : Entity
     {
-        string FirstName { get; set; }
-        string Lastname { get; set; }
+        public string FirstName { get; set; }
+        public string Lastname { get; set; }
 
-        DateOnly Birthdate { get; set; }
-        GenderType Gender { get; init; }
+        public DateOnly Birthdate { get; set; }
+        public GenderType Gender { get; init; }
 
-        string JobType { get; set; }
+        public string JobType { get; set; }
 
         public Employee(string firstName, string lastName, DateOnly birthdate, GenderType gender, string jobType)
         {
