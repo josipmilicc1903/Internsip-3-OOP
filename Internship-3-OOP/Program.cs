@@ -9,8 +9,34 @@ namespace Internship_3_OOP
     {
         static void Main(string[] args)
         {
-            var hotel = new Hotel(new List<Room>(), new List<Reservation>(), new List<User>(), new List<Employee>(), new List<Shift>());
-            var app = new HotelApp();
+
+            List<Room> rooms = new List<Room>();
+            rooms.Add(new Room(101, 1, RoomCategory.Standard, 80, 2));
+            rooms.Add(new Room(102, 1, RoomCategory.Standard, 90, 2));
+            rooms.Add(new Room(201, 2, RoomCategory.Deluxe, 140, 2));
+            rooms.Add(new Room(202, 2, RoomCategory.Deluxe, 160, 4));
+            rooms.Add(new Room(301, 3, RoomCategory.Suite, 250, 2));
+            rooms.Add(new Room(302, 3, RoomCategory.Suite, 300, 4));
+
+
+            List<User> users = new List<User>();
+            users.Add(new User("Josip", "Milic", new DateOnly(2004, 3, 19), "josipmilic1903@gmail.com", "pajopatak"));
+            users.Add(new User("Ivan", "Kovacic", new DateOnly(1998, 7, 12), "ivan.kovacic@gmail.com", "ivan123"));
+            users.Add(new User("Andro", "Peric", new DateOnly(2002, 11, 5), "andro.peric@gmail.com", "andro123"));
+            users.Add(new User("Marin", "Basic", new DateOnly(1995, 4, 23), "marin.basic@gmail.com", "marin123"));
+
+            
+            List<Employee> employees = new List<Employee>();
+            employees.Add(new Employee("Marijan", "Mrkonjic", new DateOnly(2002, 2, 2), GenderType.Male, "Receptionist"));
+            employees.Add(new Employee("Petra", "Kovacevic", new DateOnly(1998, 6, 14), GenderType.Female, "Cleaner"));
+            employees.Add(new Employee("Ante", "Peric", new DateOnly(1995, 9, 21), GenderType.Male, "Chef"));
+            employees.Add(new Employee("Luka", "Maric", new DateOnly(1999, 3, 17), GenderType.Male, "Cleaner"));
+            employees.Add(new Employee("Ana", "Basic", new DateOnly(2001, 8, 25), GenderType.Female, "Chef"));
+
+
+
+            var hotel = new Hotel(rooms, new List<Reservation>(), users, employees, new List<Shift>());
+            var app = new HotelApp(hotel);
             app.StartHotelApp();
         }
     }

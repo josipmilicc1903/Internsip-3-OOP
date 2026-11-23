@@ -1,14 +1,22 @@
 ﻿using Internship_3_OOP.ClassHelpers;
 using Internship_3_OOP.Managments;
-using Models;
+using Internship_3_OOP.Models;
 
 internal class HotelApp
 {
+    Hotel _hotel;
+    QuestManagment _questManagment;
     //class manageShifts
     //class manageReservation
     //class manageRoom
     //class favorites
     //static class Menus (not in hotelApp)
+
+    public HotelApp(Hotel hotel)
+    {
+        _hotel = hotel;
+        _questManagment = new QuestManagment(_hotel);
+    }
 
     public void StartHotelApp()
     {
@@ -18,6 +26,7 @@ internal class HotelApp
             switch (input)
             {
                 case ("1"):
+                    _questManagment.RunQuestmanagment();
                     break;
 
                 case ("2"):
@@ -33,7 +42,7 @@ internal class HotelApp
                     return;
 
                 default:
-                    Console.WriteLine("Erorr, wrong input entered\n\n\n");
+                    Console.WriteLine("Error, wrong input entered");
                     break;
             }
         }
