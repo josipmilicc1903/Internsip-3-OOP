@@ -9,7 +9,8 @@ namespace Internship_3_OOP
     {
         static void Main(string[] args)
         {
-            Employee employee = new Employee("josip", "milic", DateOnly.FromDateTime(DateTime.Today), GenderType.Male, "sobar");
+            Shift shift = new Shift(ShiftName.Day, DateOnly.FromDateTime(DateTime.Today), new List<int> { 1, 2, 4 });
+            Console.WriteLine(shift.ShiftDate);
             //var app = new HotelApp();
             //app.StartHotelApp();
         }
