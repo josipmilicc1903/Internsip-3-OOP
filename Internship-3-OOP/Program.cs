@@ -9,6 +9,8 @@ namespace Internship_3_OOP
     {
         static void Main(string[] args)
         {
+            Reservation res = new Reservation(1, 2, DateTime.Today, DateTime.Today.AddDays(2),200,ReservationStatus.Confirmed);
+            Console.WriteLine(res.reservationStatus);
             //var app = new HotelApp();
             //app.StartHotelApp();
         }

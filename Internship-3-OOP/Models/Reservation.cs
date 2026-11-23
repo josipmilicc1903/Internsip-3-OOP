@@ -19,8 +19,8 @@ namespace Models
         {
             UserId = userId;
             RoomId = roomId;
-            ArriveDate = arriveDate;
-            LeaveDate = leaveDate;
+            ArriveDate = arriveDate.AddHours(10);
+            LeaveDate = leaveDate.AddHours(10);
             Price = price;
             reservationStatus = status;
         }
