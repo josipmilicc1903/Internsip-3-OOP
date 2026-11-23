@@ -11,12 +11,18 @@ namespace Models
 
         public DateTime LeaveDate { get; set; }
 
-        int Price { get; set;  } 
+        int Price { get; set;  }
 
-        
+        public ReservationStatus reservationStatus { get; set;}
 
-
-
-
+        public Reservation(int userId, int roomId, DateTime arriveDate, DateTime leaveDate, int price, ReservationStatus status)
+        {
+            UserId = userId;
+            RoomId = roomId;
+            ArriveDate = arriveDate;
+            LeaveDate = leaveDate;
+            Price = price;
+            reservationStatus = status;
+        }
     }
 }
