@@ -9,8 +9,7 @@ namespace Internship_3_OOP
     {
         static void Main(string[] args)
         {
-            Room room = new Room(101,1,RoomCategory.Deluxe, 200,4);
-            Console.WriteLine(room.RoomNumber);
+            var status = ReservationStatus.Cancelled;
             //var app = new HotelApp();
             //app.StartHotelApp();
         }
