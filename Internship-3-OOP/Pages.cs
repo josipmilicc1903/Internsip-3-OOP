@@ -1,8 +1,8 @@
 ﻿
 
-namespace Internship_3_OOP.ClassHelpers
+namespace Internship_3_OOP.Helpers.Pages
 {
-    internal static class Menus
+    internal static class Pages
     {
         public static string ReturnInput(string template)
         {
@@ -50,6 +50,30 @@ namespace Internship_3_OOP.ClassHelpers
 
             string option = ReturnInput(template);
             return option;
+        }
+
+        public static List<string> RegistrateUserPage()
+        {
+            Console.Write("\nEnter User First name: ");
+            string firstName = Console.ReadLine();
+
+            Console.Write("\nEnter User Last name: ");
+            string lastName = Console.ReadLine();
+
+            Console.Write("\nEnter date of Birth: ");
+            string birthDate = Console.ReadLine();
+
+            Console.Write("\nEnter Email: ");
+            string email = Console.ReadLine();
+
+            Console.Write("\nEnter Password: ");
+            string password = Console.ReadLine();
+
+            Console.Write("\nEnter password again: ");
+            string password2 = Console.ReadLine();
+
+            var dataList = new List<string> { firstName, lastName, birthDate, email, password, password2 };
+            return dataList;
         }
     }
 }

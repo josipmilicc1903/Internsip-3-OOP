@@ -1,4 +1,4 @@
-using Internship_3_OOP.ClassHelpers;
+using Internship_3_OOP.Helpers.Pages;
 using Internship_3_OOP.Models;
 
 
@@ -18,11 +18,12 @@ namespace Internship_3_OOP.Managments
         {
             while (true)
             {
-                string input = Menus.PrintQuestManagmentMenu();
+                string input = Pages.PrintQuestManagmentMenu();
 
                 switch (input)
                 {
                     case ("1"):
+                        RegisterUser();
                         break;
 
                     case ("2"):
@@ -36,6 +37,18 @@ namespace Internship_3_OOP.Managments
                         break;
                 }
             }
+        }
+
+        public void RegisterUser()
+        {
+            var dataList = Pages.RegistrateUserPage();
+
+
+        }
+        public bool IsVerifiedPassword(string password1,string password2)
+        {
+            bool isTrue = password1 == password2 ? true : false;
+            return isTrue;
         }
 
     }
