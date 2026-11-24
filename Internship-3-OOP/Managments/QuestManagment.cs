@@ -144,16 +144,13 @@ namespace Internship_3_OOP.Managments
             DateOnly arriveDate;
             DateOnly leaveDate;
 
-            if (!DateOnly.TryParse(strArriveDate, out arriveDate)) {
-                Console.WriteLine("Error, Wrong date format");
-                return;
-            }
-
-            if (!DateOnly.TryParse(strLeaveDate, out leaveDate))
+            if (!DateOnly.TryParse(strArriveDate, out arriveDate) ||
+                !DateOnly.TryParse(strLeaveDate, out leaveDate))
             {
                 Console.WriteLine("Error, Wrong date format");
                 return;
             }
+
 
             if (!Validators.IsValidReservationdate(arriveDate, leaveDate))
             {

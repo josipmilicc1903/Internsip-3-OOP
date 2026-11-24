@@ -70,7 +70,7 @@ namespace Internship_3_OOP.Models
         {
             Console.WriteLine($"{reservation.Id} {user.FirstName} {user.LastName} | Room {room.RoomNumber} ({room.Category}) " +
                 $"{DateOnly.FromDateTime(reservation.ArriveDate)} -> {DateOnly.FromDateTime(reservation.LeaveDate)} " +
-                $"| {Utils.CalculateDays(reservation.ArriveDate,reservation.LeaveDate)} Nights | {reservation.Price}");
+                $"| {Utils.CalculateDays(reservation.ArriveDate,reservation.LeaveDate)} Nights | {reservation.Price} E");
         }
 
         public void PrintReserveationsByUserId(int userId)
