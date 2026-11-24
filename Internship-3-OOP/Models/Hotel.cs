@@ -33,11 +33,11 @@ namespace Internship_3_OOP.Models
         public List<int> ReturnAvailableRoomsId(DateOnly arriveDate, DateOnly leaveDate)
         {
             var roomList = new List<int>();
-            var reservationList= Reservations.Where(r =>
-                ((DateOnly.FromDateTime(r.ArriveDate) >= arriveDate && DateOnly.FromDateTime(r.ArriveDate) < leaveDate) ||
-                (DateOnly.FromDateTime(r.LeaveDate) > arriveDate && DateOnly.FromDateTime(r.LeaveDate) <= leaveDate)) &&
-                r.reservationStatus ==  ReservationStatus.Confirmed
-            ).ToList();
+            var reservationList = Reservations.Where(r =>
+               arriveDate < DateOnly.FromDateTime(r.LeaveDate) &&
+               leaveDate > DateOnly.FromDateTime(r.ArriveDate) &&
+               r.reservationStatus == ReservationStatus.Confirmed
+           ).ToList();
 
             Console.WriteLine("\n");
 
