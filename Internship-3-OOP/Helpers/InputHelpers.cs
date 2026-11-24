@@ -65,7 +65,7 @@ namespace Internship_3_OOP.Helpers
             Console.Write("\nEnter password again: ");
             string password2 = Console.ReadLine();
 
-            var dataList = new List<string> { firstName.Trim(), lastName.Trim(), birthDate, email.Trim(), password.Trim(), password2.Trim() };
+            var dataList = new List<string> { firstName.Trim(), lastName.Trim(), birthDate, email.Trim(), password, password2 };
             return dataList;
         }
 

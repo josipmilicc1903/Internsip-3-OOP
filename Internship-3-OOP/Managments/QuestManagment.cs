@@ -95,9 +95,15 @@ namespace Internship_3_OOP.Managments
                 if (Validators.IsverifiedLogin(email, password, _hotel.Users))
                 {
                     int userId = Utils.ReturnId(email, password, _hotel.Users);
+                    Console.WriteLine(userId);
                     Pages.PrintQuestMenu(userId);
                 }
             }
+        }
+
+        public void RunQuestmanagment2(int id)
+        {
+
         }
 
 

@@ -22,6 +22,12 @@ namespace Internship_3_OOP.Helpers
                 Console.WriteLine("\nError, Password must be longer than 5 characters");
                 return false;
             }
+
+            if (password1.Contains(' '))
+            {
+                Console.WriteLine("\nError, password can't contain whitespace");
+                return false;
+            }
             return true;
         }
 
