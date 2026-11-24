@@ -69,6 +69,18 @@ namespace Internship_3_OOP.Helpers
             return dataList;
         }
 
+        public static (string arriveDate, string leaveDate) InputDates()
+        {
+            Console.Write("\nInput arrive date: ");
+            string arriveDate = Console.ReadLine();
+
+            Console.Write("\nInput leave date: ");
+            string leaveDate = Console.ReadLine();
+
+            return (arriveDate, leaveDate);
+
+        }
+
 
 
 

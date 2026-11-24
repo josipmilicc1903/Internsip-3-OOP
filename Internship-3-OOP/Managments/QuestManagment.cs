@@ -115,6 +115,7 @@ namespace Internship_3_OOP.Managments
                         break;
 
                     case ("2"):
+                        CreateReservation(userId);
                         break;
 
                     case ("3"):
@@ -133,6 +134,33 @@ namespace Internship_3_OOP.Managments
 
 
             }
+
+        }
+
+        public void CreateReservation(int userId) 
+        {
+            (string strArriveDate, string strLeaveDate) = InputHelpers.InputDates();
+            DateOnly arriveDate;
+            DateOnly leaveDate;
+
+            if(!DateOnly.TryParse(strArriveDate,out arriveDate)) {
+                Console.WriteLine("Error, Wrong date format");
+                return;
+            }
+
+            if (!DateOnly.TryParse(strArriveDate, out leaveDate))
+            {
+                Console.WriteLine("Error, Wrong date format");
+                return;
+            }
+
+            if (!Validators.IsValidReservationdate(arriveDate, leaveDate))
+            {
+                return;
+            }
+
+            Console.WriteLine("yea");
+
 
         }
 

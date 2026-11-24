@@ -89,5 +89,31 @@ namespace Internship_3_OOP.Helpers
             return false;
         }
 
+        public static bool IsPastDate(DateOnly date)
+        {
+            if ( date < DateOnly.FromDateTime(DateTime.Today))
+            {
+                return true;
+            }
+            return false;
+        }
+
+        public static bool IsValidReservationdate(DateOnly arriveDate, DateOnly leaveDate)
+        {
+            if(IsPastDate(arriveDate) || IsPastDate(leaveDate))
+            {
+                Console.WriteLine("Error, arrive date and leave date can't be in past");
+                return false;
+            }
+            
+            if( arriveDate >= leaveDate)
+            {
+                Console.WriteLine("Error, leave date can't be smaller than arrive date");
+                return false;
+            }
+
+            return true;
+        }
+
     }
 }
