@@ -27,6 +27,7 @@ namespace Internship_3_OOP.Managments
                         break;
 
                     case ("2"):
+                        LogIn();
                         break;
 
                     case ("3"):
@@ -41,8 +42,14 @@ namespace Internship_3_OOP.Managments
 
         public void RegisterUser()
         {
-            var dataList = Pages.RegistrateUserPage();
+            var dataList = InputHelpers.RegistrateUserPage();
             DateOnly birthDate;
+
+
+            if (!Validators.IsValidEmail(dataList[3], _hotel.Users))
+            {
+                return;
+            }
 
             if (!DateOnly.TryParse(dataList[2],out birthDate))
             {
@@ -55,27 +62,41 @@ namespace Internship_3_OOP.Managments
                 return;
             }
 
-            if (!InputHelpers.IsVerified("create", "user")){
-                return;
-            }
-
             if (!Validators.IsOverAge(birthDate))
             {
                 Console.WriteLine("\nError, User is underage");
                 return;
             }
 
-            if (!Validators.IsValidEmail(dataList[3], _hotel.Users))
+            if (!InputHelpers.IsVerified("create", "user"))
             {
                 return;
-
             }
 
             _hotel.Users.Add(new User(dataList[1], dataList[2], birthDate, dataList[3], dataList[4]));
             Console.WriteLine("\nUser succesfully created");
             
-           
         }
+
+        public void LogIn()
+        {
+            while (true)
+            {
+                (string email, string password) = InputHelpers.LogInInput();
+                if(email.ToLower() == "q" || password.ToLower() == "q")
+                {
+                    break;
+                }
+
+                if (Validators.IsverifiedLogin(email, password, _hotel.Users))
+                {
+                    int userId = Utils.ReturnId(email, password, _hotel.Users);
+                    Pages.PrintQuestMenu(userId);
+                }
+            }
+        }
+
+
 
     }
 }

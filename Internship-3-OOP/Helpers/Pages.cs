@@ -41,28 +41,31 @@
             return option;
         }
 
-        public static List<string> RegistrateUserPage()
+        public static string PrintQuestMenu(int userId)
         {
-            Console.Write("\nEnter User First name: ");
-            string firstName = Console.ReadLine();
+            string template = """
+                MAIN MENU
 
-            Console.Write("\nEnter User Last name: ");
-            string lastName = Console.ReadLine();
+                1 - My Reservations
 
-            Console.Write("\nEnter date of Birth: ");
-            string birthDate = Console.ReadLine();
+                2 - New Reservation
 
-            Console.Write("\nEnter Email: ");
-            string email = Console.ReadLine();
+                3 - Search Rooms
 
-            Console.Write("\nEnter Password: ");
-            string password = Console.ReadLine();
+                4 - Cancell Reservation
 
-            Console.Write("\nEnter password again: ");
-            string password2 = Console.ReadLine();
+                5 - Exit Menu
 
-            var dataList = new List<string> { firstName, lastName, birthDate, email, password, password2 };
-            return dataList;
+                """;
+
+            string option = InputHelpers.ReturnInput(template);
+            return option;
         }
+
+
+
+        
+
+        
     }
 }

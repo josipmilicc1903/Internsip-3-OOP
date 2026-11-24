@@ -10,12 +10,18 @@ namespace Internship_3_OOP.Helpers
         public static bool IsVerifiedPassword(string password1, string password2)
         {
             bool isTrue = password1 == password2 ? true : false;
-            if (isTrue)
+            if (!isTrue)
             {
-                return isTrue;
+                Console.WriteLine("\nError, password wasn't verified");
+                return false;
             }
-            Console.WriteLine("\nError, password wasn't verified");
-            return false;
+
+            if (password1.Length < 6)
+            {
+                Console.WriteLine("\nError, Password must be longer than 5 characters");
+                return false;
+            }
+            return true;
         }
 
 
@@ -48,5 +54,19 @@ namespace Internship_3_OOP.Helpers
             }
             return true;
         }
+
+        public static bool IsverifiedLogin(string email,string password,List<User> users)
+        {
+            foreach(var user in users)
+            {
+                if(user.Email == email && user.Password == password)
+                {
+                    return true;
+                }
+            }
+            Console.WriteLine("\nWrong Email address or Password");
+            return false;
+        }
+
     }
 }

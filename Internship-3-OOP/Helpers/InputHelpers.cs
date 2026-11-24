@@ -33,8 +33,44 @@ namespace Internship_3_OOP.Helpers
             return option;
         }
 
-        
-       
+        public static (string email, string password) LogInInput()
+        {
+            Console.Write("\n\nEnter Email or Q for exit: ");
+            string email = Console.ReadLine();
+
+            Console.Write("\nEnter Password or Q for exit: ");
+            string password = Console.ReadLine();
+
+            return (email, password);
+        }
+
+
+        public static List<string> RegistrateUserPage()
+        {
+            Console.Write("\nEnter User First name: ");
+            string firstName = Console.ReadLine();
+
+            Console.Write("\nEnter User Last name: ");
+            string lastName = Console.ReadLine();
+
+            Console.Write("\nEnter date of Birth: ");
+            string birthDate = Console.ReadLine();
+
+            Console.Write("\nEnter Email: ");
+            string email = Console.ReadLine();
+
+            Console.Write("\nEnter Password: ");
+            string password = Console.ReadLine();
+
+            Console.Write("\nEnter password again: ");
+            string password2 = Console.ReadLine();
+
+            var dataList = new List<string> { firstName, lastName, birthDate, email, password, password2 };
+            return dataList;
+        }
+
+
+
 
     }
 }
