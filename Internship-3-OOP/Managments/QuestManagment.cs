@@ -169,17 +169,21 @@ namespace Internship_3_OOP.Managments
                 return;
             }
 
+            var room = _hotel.Rooms.FirstOrDefault(r => r.Id == roomId);
+
+            if (room == null)
+            {
+                Console.WriteLine("\nError, wrong Id input for reservation");
+                return;
+            }
+
+
             if (!InputHelpers.IsVerified("create", "reservation"))
             {
                 return;
             }
-            var room = _hotel.Rooms.FirstOrDefault(r => r.Id == roomId);
-            int price = room.NightPrice * (leaveDate.DayNumber - arriveDate.DayNumber);
 
-            if (price == null)
-            {
-                return;
-            }
+            int price = room.NightPrice * (leaveDate.DayNumber - arriveDate.DayNumber);
 
             _hotel.Reservations.Add(new Reservation(
                 userId,
@@ -190,7 +194,7 @@ namespace Internship_3_OOP.Managments
                 Enums.ReservationStatus.Confirmed
             ));
 
-            Console.WriteLine("\nCreated new reservation");
+            Console.WriteLine($"\nReservation succesfully made, Price: {price} Euro ");
         }
 
 
