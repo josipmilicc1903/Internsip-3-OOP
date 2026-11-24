@@ -94,7 +94,7 @@ namespace Internship_3_OOP.Managments
 
                 if (Validators.IsverifiedLogin(email, password, _hotel.Users))
                 {
-                    int userId = Utils.ReturnId(email, password, _hotel.Users);
+                    int userId = _hotel.ReturnId(email, password);
                     Console.WriteLine("\nLog in succesfull");
                     RunQuestManagmentPage(userId);
                     break;
@@ -137,18 +137,18 @@ namespace Internship_3_OOP.Managments
 
         }
 
-        public void CreateReservation(int userId) 
+        public void CreateReservation(int userId)
         {
             (string strArriveDate, string strLeaveDate) = InputHelpers.InputDates();
             DateOnly arriveDate;
             DateOnly leaveDate;
 
-            if(!DateOnly.TryParse(strArriveDate,out arriveDate)) {
+            if (!DateOnly.TryParse(strArriveDate, out arriveDate)) {
                 Console.WriteLine("Error, Wrong date format");
                 return;
             }
 
-            if (!DateOnly.TryParse(strArriveDate, out leaveDate))
+            if (!DateOnly.TryParse(strLeaveDate, out leaveDate))
             {
                 Console.WriteLine("Error, Wrong date format");
                 return;
@@ -159,9 +159,38 @@ namespace Internship_3_OOP.Managments
                 return;
             }
 
-            Console.WriteLine("yea");
+            var roomIdlist = _hotel.ReturnAvailableRoomsId(arriveDate, leaveDate);
+            _hotel.PrintRoomsByIdList(roomIdlist);
 
+            (bool isTrue, int roomId) = InputHelpers.ChooseRoomIdInput();
 
+            if (!isTrue)
+            {
+                return;
+            }
+
+            if (!InputHelpers.IsVerified("create", "reservation"))
+            {
+                return;
+            }
+            var room = _hotel.Rooms.FirstOrDefault(r => r.Id == roomId);
+            int price = room.NightPrice * (leaveDate.DayNumber - arriveDate.DayNumber);
+
+            if (price == null)
+            {
+                return;
+            }
+
+            _hotel.Reservations.Add(new Reservation(
+                userId,
+                roomId,
+                arriveDate.ToDateTime(TimeOnly.MinValue),
+                leaveDate.ToDateTime(TimeOnly.MinValue),
+                price,
+                Enums.ReservationStatus.Confirmed
+            ));
+
+            Console.WriteLine("\nCreated new reservation");
         }
 
 

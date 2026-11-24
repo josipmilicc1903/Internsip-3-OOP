@@ -81,6 +81,26 @@ namespace Internship_3_OOP.Helpers
 
         }
 
+        public static (bool isTrue,int roomId) ChooseRoomIdInput()
+        {
+            Console.Write("\nChoose room by Id or Q to quit: ");
+            string input = Console.ReadLine();
+            if(int.TryParse(input,out int result)){
+                return (true, result);
+            }
+            else
+            {
+                if(input.ToLower() == "q")
+                {
+                    Console.WriteLine("\nCreating reservation stopped");
+                    return (false,0);
+                }
+                Console.WriteLine("\nError, you have to enter number");
+                
+            }
+            return (false, 0);
+        }
+
 
 
 

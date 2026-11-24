@@ -19,7 +19,7 @@ namespace Internship_3_OOP.Models
         {
             UserId = userId;
             RoomId = roomId;
-            ArriveDate = arriveDate.AddHours(10);
+            ArriveDate = arriveDate.AddHours(15);
             LeaveDate = leaveDate.AddHours(10);
             Price = price;
             reservationStatus = status;

@@ -108,12 +108,14 @@ namespace Internship_3_OOP.Helpers
             
             if( arriveDate >= leaveDate)
             {
-                Console.WriteLine("Error, leave date can't be smaller than arrive date");
+                Console.WriteLine("Error, leave date can't be smaller or equal to arrive date");
                 return false;
             }
 
             return true;
         }
+
+        
 
     }
 }

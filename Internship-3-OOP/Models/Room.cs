@@ -20,5 +20,23 @@ namespace Internship_3_OOP.Models
             NightPrice = nightPrice;
             Capacity = capacity;
         }
+
+        public void PrintRoom(int reservationCount)
+        {
+            Console.WriteLine($"{Id} Room {RoomNumber} | {Floor}. floor | {Capacity} people | {NightPrice} E/night | Reservations : {reservationCount} ");
+        }
+
+        public int ReservationCount(List<Reservation> reservations)
+        {
+            int sum = 0;
+            foreach (var reservation in reservations)
+            {
+                if(this.Id == reservation.RoomId)
+                {
+                    sum++;
+                }
+            }
+            return sum;
+        }
     }
 }
