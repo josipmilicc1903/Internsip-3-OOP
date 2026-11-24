@@ -31,7 +31,7 @@ namespace Internship_3_OOP.Models
             int sum = 0;
             foreach (var reservation in reservations)
             {
-                if(this.Id == reservation.RoomId)
+                if(this.Id == reservation.RoomId && reservation.reservationStatus == ReservationStatus.Confirmed)
                 {
                     sum++;
                 }

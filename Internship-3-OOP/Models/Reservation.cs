@@ -11,7 +11,7 @@ namespace Internship_3_OOP.Models
 
         public DateTime LeaveDate { get; set; }
 
-        int Price { get; init;  }
+        public int Price { get; init;  }
 
         public ReservationStatus reservationStatus { get; set;}
 
@@ -24,5 +24,6 @@ namespace Internship_3_OOP.Models
             Price = price;
             reservationStatus = status;
         }
+
     }
 }

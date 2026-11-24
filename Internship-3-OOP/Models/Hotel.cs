@@ -1,5 +1,6 @@
 ﻿
 using Internship_3_OOP.Enums;
+using Internship_3_OOP.Helpers;
 using System.Globalization;
 
 namespace Internship_3_OOP.Models
@@ -61,6 +62,29 @@ namespace Internship_3_OOP.Models
                 {
                     int count = room.ReservationCount(Reservations);
                     room.PrintRoom(count);
+                }
+            }
+        }
+
+        public void PrintReservation(Reservation reservation,User user, Room room)
+        {
+            Console.WriteLine($"{reservation.Id} {user.FirstName} {user.LastName} | Room {room.RoomNumber} ({room.Category}) " +
+                $"{DateOnly.FromDateTime(reservation.ArriveDate)} -> {DateOnly.FromDateTime(reservation.LeaveDate)} " +
+                $"| {Utils.CalculateDays(reservation.ArriveDate,reservation.LeaveDate)} Nights | {reservation.Price}");
+        }
+
+        public void PrintReserveationsByUserId(int userId)
+        {
+            foreach(var reservation in Reservations)
+            {
+                if (reservation.UserId == userId)
+                {
+                    var room = Rooms.FirstOrDefault(r => r.Id == reservation.RoomId);
+                    var user = Users.FirstOrDefault(u => u.Id == userId);
+                    if (room != null && user != null)
+                    {
+                        PrintReservation(reservation,user,room);
+                    }
                 }
             }
         }

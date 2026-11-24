@@ -112,6 +112,7 @@ namespace Internship_3_OOP.Managments
                 switch (input)
                 {
                     case ("1"):
+                        _hotel.PrintReserveationsByUserId(userId);
                         break;
 
                     case ("2"):
@@ -196,6 +197,8 @@ namespace Internship_3_OOP.Managments
 
             Console.WriteLine($"\nReservation succesfully made, Price: {price} Euro ");
         }
+
+        
 
 
     }
