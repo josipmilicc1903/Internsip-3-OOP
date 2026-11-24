@@ -24,7 +24,7 @@
         }
 
 
-        public static string PrintQuestManagmentMenu()
+        public static string PrintQuestLoginMenu()
         {
             string template = """
                 MAIN MENU
@@ -41,7 +41,7 @@
             return option;
         }
 
-        public static string PrintQuestMenu(int userId)
+        public static string PrintQuestManagmentMenu()
         {
             string template = """
                 MAIN MENU

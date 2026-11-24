@@ -18,7 +18,7 @@ namespace Internship_3_OOP.Managments
         {
             while (true)
             {
-                string input = Pages.PrintQuestManagmentMenu();
+                string input = Pages.PrintQuestLoginMenu();
 
                 switch (input)
                 {
@@ -95,17 +95,46 @@ namespace Internship_3_OOP.Managments
                 if (Validators.IsverifiedLogin(email, password, _hotel.Users))
                 {
                     int userId = Utils.ReturnId(email, password, _hotel.Users);
-                    Console.WriteLine(userId);
-                    Pages.PrintQuestMenu(userId);
+                    Console.WriteLine("\nLog in succesfull");
+                    RunQuestManagmentPage(userId);
+                    break;
+                    
                 }
             }
         }
 
-        public void RunQuestmanagment2(int id)
+        public void RunQuestManagmentPage(int userId)
         {
+            while (true)
+            {
+                string input = Pages.PrintQuestManagmentMenu();
+
+                switch (input)
+                {
+                    case ("1"):
+                        break;
+
+                    case ("2"):
+                        break;
+
+                    case ("3"):
+                        return;
+
+                    case ("4"):
+                        break;
+
+                    case ("5"):
+                        return;
+
+                    default:
+                        Console.WriteLine("Error, wrong input entered\n\n\n");
+                        break;
+                }
+
+
+            }
 
         }
-
 
 
     }
