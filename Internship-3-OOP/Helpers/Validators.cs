@@ -1,6 +1,7 @@
 ﻿using Internship_3_OOP.Models;
 using System;
 using System.Collections.Generic;
+using System.Net.NetworkInformation;
 using System.Text;
 
 namespace Internship_3_OOP.Helpers
@@ -65,6 +66,20 @@ namespace Internship_3_OOP.Helpers
                 }
             }
             Console.WriteLine("\nWrong Email address or Password");
+            return false;
+        }
+
+        public static bool IsEmptyInput(List <string> dataList)
+        {
+            foreach(var data in dataList)
+            {
+                if (data.Length == 0)
+                {
+                    Console.WriteLine("\nErorr, inputs can't be empty");
+                    return true;
+                }
+            }
+
             return false;
         }
 

@@ -45,6 +45,10 @@ namespace Internship_3_OOP.Managments
             var dataList = InputHelpers.RegistrateUserPage();
             DateOnly birthDate;
 
+            if (Validators.IsEmptyInput(dataList))
+            {
+                return;
+            }
 
             if (!Validators.IsValidEmail(dataList[3], _hotel.Users))
             {
