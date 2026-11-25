@@ -23,7 +23,7 @@ namespace Internship_3_OOP.Models
         }
 
 
-        public int ReturnId(string email, string password)
+        public int ReturnUserId(string email, string password)
         {
             User? user = Users.FirstOrDefault(u => u.Email == email && u.Password == password);
             int userId = user?.Id ?? 0;
@@ -58,7 +58,7 @@ namespace Internship_3_OOP.Models
                 bool doesContain = roomIdList.Contains(room.Id);
                 if (doesContain)
                 {
-                    int count = room.ReservationCount(Reservations);
+                    int count = room.GetReservationCount(Reservations);
                     room.PrintRoom(count);
                 }
             }

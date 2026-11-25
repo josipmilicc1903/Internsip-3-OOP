@@ -94,7 +94,7 @@ namespace Internship_3_OOP.Managments
 
                 if (Validators.IsverifiedLogin(email, password, _hotel.Users))
                 {
-                    int userId = _hotel.ReturnId(email, password);
+                    int userId = _hotel.ReturnUserId(email, password);
                     Console.WriteLine("\nLog in succesfull");
                     RunQuestManagmentPage(userId);
                     break;
@@ -120,7 +120,8 @@ namespace Internship_3_OOP.Managments
                         break;
 
                     case ("3"):
-                        return;
+                        SearchRoom();
+                        break;
 
                     case ("4"):
                         break;
@@ -216,6 +217,54 @@ namespace Internship_3_OOP.Managments
             Console.WriteLine($"\nReservation succesfully made, Price: {price} Euro ");
         }
 
+        void SearchRoom()
+        {
+            while (true)
+            {
+                string input = Pages.SearchRoomMenu();
+
+                switch (input)
+                {
+                    case ("1"):
+                        SearchRoomByRoomNumber();
+                        break;
+
+                    case ("2"):
+                        break;
+
+                    case ("3"):
+                        return;
+
+                    default:
+                        Console.WriteLine("Error, wrong key entered");
+                        break;
+
+                }
+            }
+        }
+
+        public void SearchRoomByRoomNumber()
+        {
+            Console.Write("Enter Room number: ");
+            string roomNumber = Console.ReadLine();
+
+            int roomNum;
+
+            if(!int.TryParse(roomNumber,out roomNum))
+            {
+                return;
+            }
+
+            foreach(var room in _hotel.Rooms)
+            {
+                if (room.RoomNumber == roomNum)
+                {
+                    int reservationCount = room.GetReservationCount(_hotel.Reservations);
+                    room.PrintRoom(reservationCount);
+                    break;
+                }
+            }
+        }
         
 
 

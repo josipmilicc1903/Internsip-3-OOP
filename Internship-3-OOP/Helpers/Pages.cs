@@ -62,10 +62,25 @@
             return option;
         }
 
+        public static string SearchRoomMenu()
+        {
+            string template = """
+                Search room
+
+                1 - By Room Number
+
+                2 - By Category
+
+                3 - Back 
+
+                """;
+
+            string option = InputHelpers.ReturnInput(template);
+            return option;
+        }
 
 
-        
 
-        
+
     }
 }
