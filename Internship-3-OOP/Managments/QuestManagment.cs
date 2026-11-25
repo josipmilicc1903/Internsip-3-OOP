@@ -1,3 +1,4 @@
+using Internship_3_OOP.Enums;
 using Internship_3_OOP.Helpers;
 using Internship_3_OOP.Models;
 
@@ -226,10 +227,11 @@ namespace Internship_3_OOP.Managments
                 switch (input)
                 {
                     case ("1"):
-                        SearchRoomByRoomNumber();
+                        SearchRoomsByRoomNumber();
                         break;
 
                     case ("2"):
+                        SearchRoomsByCategory();
                         break;
 
                     case ("3"):
@@ -243,15 +245,9 @@ namespace Internship_3_OOP.Managments
             }
         }
 
-        public void SearchRoomByRoomNumber()
+        public void SearchRoomsByRoomNumber()
         {
-            Console.Write("Enter Room number: ");
-            string roomNumber = Console.ReadLine();
-
-            int roomNum;
-
-            if(!int.TryParse(roomNumber,out roomNum))
-            {
+            if(!InputHelpers.GetRoomNumber(out int roomNum)){
                 return;
             }
 
@@ -265,7 +261,25 @@ namespace Internship_3_OOP.Managments
                 }
             }
         }
-        
+
+        public void SearchRoomsByCategory()
+        {
+
+            if(!InputHelpers.GetRoomcategory(out RoomCategory category)){
+                return;
+            }
+
+            foreach (var room in _hotel.Rooms)
+            {
+                if (room.Category == category)
+                {
+                    int reservationCount = room.GetReservationCount(_hotel.Reservations);
+                    room.PrintRoom(reservationCount);
+                    
+                }
+            }
+        }
+
 
 
     }

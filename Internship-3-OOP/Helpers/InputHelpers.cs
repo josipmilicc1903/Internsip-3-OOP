@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Internship_3_OOP.Enums;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -101,9 +102,34 @@ namespace Internship_3_OOP.Helpers
             return (false, 0);
         }
 
+        public static bool GetRoomNumber(out int roomNum)
+        {
+            Console.Write("Enter Room number: ");
+            string roomNumber = Console.ReadLine();
 
+            roomNum = 0;
 
+            if (!int.TryParse(roomNumber, out roomNum))
+            {
+                Console.WriteLine("Eror, Enter ");
+                return false; ;
+            }
 
+            return true;
+        }
 
+        public static bool GetRoomcategory(out RoomCategory category)
+        {
+            Console.Write("Enter Category (Standard,Deluxe,Suite): ");
+            string inputCategory = Console.ReadLine();
+
+            if (!Enum.TryParse<RoomCategory>(inputCategory, true, out category))
+            {
+                Console.WriteLine("\nError, Wrong input");
+                return false;
+            }
+
+            return true;
+        }
     }
 }
