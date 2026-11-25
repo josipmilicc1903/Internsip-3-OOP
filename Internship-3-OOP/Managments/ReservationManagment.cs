@@ -50,11 +50,35 @@ namespace Internship_3_OOP.Managments
             }
         }
 
+
         public void CreateReservation()
         {
-            _hotel.PrintuserList(_hotel.Users);
+            _hotel.PrintUserList(_hotel.Users);
 
+            if (!_hotel.TryChooseUser(out User? user))
+                return;
 
+            if (!_hotel.TryGetDate(out DateOnly arriveDate, out DateOnly leaveDate))
+                return;
+
+            if (!_hotel.TryChooseRoom(arriveDate, leaveDate, out Room? room))
+                return;
+
+            if (!InputHelpers.IsVerified("create", "reservation"))
+                return;
+
+            int price = room.NightPrice * (leaveDate.DayNumber - arriveDate.DayNumber);
+
+            _hotel.Reservations.Add(new Reservation(
+                user.Id,
+                room.Id,
+                arriveDate.ToDateTime(TimeOnly.MinValue),
+                leaveDate.ToDateTime(TimeOnly.MinValue),
+                price,
+                Enums.ReservationStatus.Confirmed
+            ));
+
+            Console.WriteLine($"\nReservation succesfully made, Price: {price} Euro ");
         }
 
     }

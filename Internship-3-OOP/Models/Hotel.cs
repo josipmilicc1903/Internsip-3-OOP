@@ -111,7 +111,22 @@ namespace Internship_3_OOP.Models
             return true;
         }
 
+        public bool TryChooseUser(out User? user)
+        {
+            user = null;
+            if (! InputHelpers.InputUserId(out int userId))
+                return false;
 
+            user = Users.FirstOrDefault(u => u.Id == userId);
+
+            if (user == null) {
+                Console.WriteLine("\nError, entered Id does not exist");
+                return false;
+            }
+
+            return true;
+            
+        }
 
         public void PrintReservationList(List<Reservation> reservations)
         {
@@ -139,7 +154,7 @@ namespace Internship_3_OOP.Models
             return false;
         }
 
-        public void PrintuserList(List<User> users)
+        public void PrintUserList(List<User> users)
         {
             foreach (var user in users)
             {

@@ -145,5 +145,18 @@ namespace Internship_3_OOP.Helpers
             return true;
         }
 
+        public static bool InputUserId(out int userId)
+        {
+            Console.Write("\nInput User Id or Q to quit: ");
+            string strResId = Console.ReadLine();
+
+            if (!int.TryParse(strResId, out userId))
+            {
+                Console.WriteLine("\nExiting, didnt entered Id");
+                return false;
+            }
+            return true;
+        }
+
     }
 }

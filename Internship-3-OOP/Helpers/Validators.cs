@@ -147,9 +147,5 @@ namespace Internship_3_OOP.Helpers
             Console.WriteLine($"User dos not have {status} reservation");
             return false;
         }
-
-
-
-
     }
 }
