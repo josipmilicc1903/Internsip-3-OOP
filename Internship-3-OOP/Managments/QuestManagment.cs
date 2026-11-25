@@ -138,43 +138,64 @@ namespace Internship_3_OOP.Managments
 
         }
 
-        public void CreateReservation(int userId)
+        bool TryGetDate(out DateOnly arriveDate,out DateOnly leaveDate) 
         {
+            arriveDate = default;
+            leaveDate = default;
+
             (string strArriveDate, string strLeaveDate) = InputHelpers.InputDates();
-            DateOnly arriveDate;
-            DateOnly leaveDate;
 
             if (!DateOnly.TryParse(strArriveDate, out arriveDate) ||
                 !DateOnly.TryParse(strLeaveDate, out leaveDate))
             {
                 Console.WriteLine("Error, Wrong date format");
-                return;
+                return false;
             }
-
 
             if (!Validators.IsValidReservationdate(arriveDate, leaveDate))
             {
-                return;
+                return false;
             }
+
+            return true;
+        }
+
+        bool TryChooseRoom(DateOnly arriveDate,DateOnly leaveDate,out Room? room)
+        {
+            room = default;
 
             var roomIdlist = _hotel.ReturnAvailableRoomsId(arriveDate, leaveDate);
             _hotel.PrintRoomsByIdList(roomIdlist);
-
             (bool isTrue, int roomId) = InputHelpers.ChooseRoomIdInput();
 
             if (!isTrue)
             {
-                return;
+                return false;
             }
 
-            var room = _hotel.Rooms.FirstOrDefault(r => r.Id == roomId);
+            room = _hotel.Rooms.FirstOrDefault(r => r.Id == roomId);
 
             if (room == null)
             {
                 Console.WriteLine("\nError, wrong Id input for reservation");
+                return false;
+            }
+
+            return true;
+        }
+
+
+        public void CreateReservation(int userId)
+        {
+            if(!TryGetDate(out DateOnly arriveDate, out DateOnly leaveDate))
+            {
                 return;
             }
 
+            if (!TryChooseRoom(arriveDate,leaveDate,out Room? room))
+            {
+                return;
+            }
 
             if (!InputHelpers.IsVerified("create", "reservation"))
             {
@@ -185,7 +206,7 @@ namespace Internship_3_OOP.Managments
 
             _hotel.Reservations.Add(new Reservation(
                 userId,
-                roomId,
+                room.Id,
                 arriveDate.ToDateTime(TimeOnly.MinValue),
                 leaveDate.ToDateTime(TimeOnly.MinValue),
                 price,

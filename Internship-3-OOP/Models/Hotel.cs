@@ -40,8 +40,6 @@ namespace Internship_3_OOP.Models
                r.reservationStatus == ReservationStatus.Confirmed
            ).ToList();
 
-            Console.WriteLine("\n");
-
             foreach (var room in Rooms)
             {
                 if (reservationList.Any(r => r.RoomId == room.Id))
