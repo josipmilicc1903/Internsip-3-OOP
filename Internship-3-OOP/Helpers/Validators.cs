@@ -1,4 +1,5 @@
-﻿using Internship_3_OOP.Models;
+﻿using Internship_3_OOP.Enums;
+using Internship_3_OOP.Models;
 using System;
 using System.Collections.Generic;
 using System.Net.NetworkInformation;
@@ -98,7 +99,7 @@ namespace Internship_3_OOP.Helpers
             return false;
         }
 
-        public static bool IsValidReservationdate(DateOnly arriveDate, DateOnly leaveDate)
+        public static bool IsValidReservationDate(DateOnly arriveDate, DateOnly leaveDate)
         {
             if(IsPastDate(arriveDate) || IsPastDate(leaveDate))
             {
@@ -115,6 +116,40 @@ namespace Internship_3_OOP.Helpers
             return true;
         }
 
-        
+        public static bool DoesUserHaveReservation(int userId,List<Reservation> reservations)
+        {
+            foreach(var reservation in reservations)
+            {
+                if (reservation.UserId == userId)
+                    return true;
+            }
+            Console.WriteLine("\nUser does not have reservation");
+            return false;
+        }
+
+        public static bool IsReservationChangable(Reservation reservation,string action)
+        {
+            if(reservation.ArriveDate > DateTime.Now.AddHours(48))
+            {
+                return true;
+            }
+            Console.WriteLine($"\nCan't {action} reservation inside 48 hours");
+            return false;
+        }
+
+        public static bool HasSpecificReservationStatus(int userId, ReservationStatus status,List<Reservation> reservations)
+        {
+            foreach (var reservation in reservations)
+            {
+                if (reservation.reservationStatus == status)
+                    return true;
+            }
+            Console.WriteLine($"User dos not have {status} reservation");
+            return false;
+        }
+
+
+
+
     }
 }

@@ -22,7 +22,6 @@ namespace Internship_3_OOP.Models
             Shifts = shifts;
         }
 
-
         public int ReturnUserId(string email, string password)
         {
             User? user = Users.FirstOrDefault(u => u.Email == email && u.Password == password);
@@ -66,9 +65,9 @@ namespace Internship_3_OOP.Models
 
         public void PrintReservation(Reservation reservation,User user, Room room)
         {
-            Console.WriteLine($"{reservation.Id} {user.FirstName} {user.LastName} | Room {room.RoomNumber} ({room.Category}) " +
+            Console.WriteLine($" Id {reservation.Id} | {user.FirstName} {user.LastName} | Room {room.RoomNumber} ({room.Category}) " +
                 $"{DateOnly.FromDateTime(reservation.ArriveDate)} -> {DateOnly.FromDateTime(reservation.LeaveDate)} " +
-                $"| {Utils.CalculateDays(reservation.ArriveDate,reservation.LeaveDate)} Nights | {reservation.Price} E");
+                $"| {Utils.CalculateDays(reservation.ArriveDate,reservation.LeaveDate)} Nights | {reservation.Price} E | {reservation.reservationStatus}");
         }
 
         public void PrintReserveationsByUserId(int userId)
@@ -86,7 +85,37 @@ namespace Internship_3_OOP.Models
                 }
             }
         }
-        
+
+        public void PrintReserveationsByUserId(int userId,ReservationStatus status)
+        {
+            foreach (var reservation in Reservations)
+            {
+                if (reservation.UserId == userId && reservation.reservationStatus == status)
+                {
+                    var room = Rooms.FirstOrDefault(r => r.Id == reservation.RoomId);
+                    var user = Users.FirstOrDefault(u => u.Id == userId);
+                    if (room != null && user != null)
+                    {
+                        PrintReservation(reservation, user, room);
+                    }
+                }
+            }
+        }
+
+        public bool IsValidUserReservation(int userId, int resId, out Reservation? res)
+        {
+            foreach(var reservation in Reservations)
+            {
+                if(reservation.UserId == userId && reservation.Id == resId)
+                {
+                    res = reservation;
+                    return true;
+                }
+            }
+            res = null;
+            Console.WriteLine("Error, wrong key entered");
+            return false;
+        }
 
     }
 }

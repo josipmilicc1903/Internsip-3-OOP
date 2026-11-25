@@ -47,14 +47,10 @@ namespace Internship_3_OOP.Managments
             DateOnly birthDate;
 
             if (Validators.IsEmptyInput(dataList))
-            {
                 return;
-            }
 
             if (!Validators.IsValidEmail(dataList[3], _hotel.Users))
-            {
                 return;
-            }
 
             if (!DateOnly.TryParse(dataList[2],out birthDate))
             {
@@ -63,20 +59,13 @@ namespace Internship_3_OOP.Managments
             }
 
             if (!Validators.IsVerifiedPassword(dataList[4], dataList[5]))
-            {
                 return;
-            }
 
             if (!Validators.IsOverAge(birthDate))
-            {
-                Console.WriteLine("\nError, User is underage");
                 return;
-            }
 
             if (!InputHelpers.IsVerified("create", "user"))
-            {
                 return;
-            }
 
             _hotel.Users.Add(new User(dataList[1], dataList[2], birthDate, dataList[3], dataList[4]));
             Console.WriteLine("\nUser succesfully created");
@@ -88,10 +77,8 @@ namespace Internship_3_OOP.Managments
             while (true)
             {
                 (string email, string password) = InputHelpers.LogInInput();
-                if(email.ToLower() == "q" || password.ToLower() == "q")
-                {
+                if (email.ToLower() == "q" || password.ToLower() == "q")
                     break;
-                }
 
                 if (Validators.IsverifiedLogin(email, password, _hotel.Users))
                 {
@@ -125,6 +112,7 @@ namespace Internship_3_OOP.Managments
                         break;
 
                     case ("4"):
+                        CancellReservation(userId);
                         break;
 
                     case ("5"):
@@ -154,10 +142,8 @@ namespace Internship_3_OOP.Managments
                 return false;
             }
 
-            if (!Validators.IsValidReservationdate(arriveDate, leaveDate))
-            {
+            if (!Validators.IsValidReservationDate(arriveDate, leaveDate))
                 return false;
-            }
 
             return true;
         }
@@ -170,10 +156,14 @@ namespace Internship_3_OOP.Managments
             _hotel.PrintRoomsByIdList(roomIdlist);
             (bool isTrue, int roomId) = InputHelpers.ChooseRoomIdInput();
 
-            if (!isTrue)
+            if (!roomIdlist.Contains(roomId))
             {
+                Console.WriteLine("\nError, you have not chose available Id");
                 return false;
             }
+
+            if (!isTrue)
+                return false;
 
             room = _hotel.Rooms.FirstOrDefault(r => r.Id == roomId);
 
@@ -189,20 +179,14 @@ namespace Internship_3_OOP.Managments
 
         public void CreateReservation(int userId)
         {
-            if(!TryGetDate(out DateOnly arriveDate, out DateOnly leaveDate))
-            {
+            if (!TryGetDate(out DateOnly arriveDate, out DateOnly leaveDate))
                 return;
-            }
 
-            if (!TryChooseRoom(arriveDate,leaveDate,out Room? room))
-            {
+            if (!TryChooseRoom(arriveDate, leaveDate, out Room? room))
                 return;
-            }
 
             if (!InputHelpers.IsVerified("create", "reservation"))
-            {
                 return;
-            }
 
             int price = room.NightPrice * (leaveDate.DayNumber - arriveDate.DayNumber);
 
@@ -278,6 +262,37 @@ namespace Internship_3_OOP.Managments
                     
                 }
             }
+        }
+
+        public void CancellReservation(int userId)
+        {
+            if (!Validators.DoesUserHaveReservation(userId, _hotel.Reservations))
+                return;
+
+            if (!Validators.HasSpecificReservationStatus(userId, ReservationStatus.Confirmed, _hotel.Reservations))
+                return;
+
+            _hotel.PrintReserveationsByUserId(userId,ReservationStatus.Confirmed);
+
+            if (!InputHelpers.InputReservationId(out int resId))
+                return;
+
+            if (!_hotel.IsValidUserReservation(userId, resId, out Reservation? res))
+                return;
+
+            if (res == null)
+                return;
+
+            if (!Validators.IsReservationChangable(res, "cancell"))
+                return;
+
+            if (!InputHelpers.IsVerified("cancell", "reservation"))
+                return;
+
+            res.reservationStatus = ReservationStatus.Cancelled;
+            res.LastChanges = DateTime.Now;
+            Console.WriteLine("\nReservation cancelled");
+
         }
 
 

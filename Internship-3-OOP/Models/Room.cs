@@ -23,7 +23,7 @@ namespace Internship_3_OOP.Models
 
         public void PrintRoom(int reservationCount)
         {
-            Console.WriteLine($"{Id} | Room {RoomNumber} | {Floor}. floor | {Capacity} people | {NightPrice} E/night | Reservations : {reservationCount} ");
+            Console.WriteLine($"{Id} | Room {RoomNumber} | {Category}| {Floor}. floor | {Capacity} people | {NightPrice} E/night | Reservations : {reservationCount} ");
         }
 
         public int GetReservationCount(List<Reservation> reservations)

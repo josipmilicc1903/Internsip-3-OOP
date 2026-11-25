@@ -131,5 +131,19 @@ namespace Internship_3_OOP.Helpers
 
             return true;
         }
+
+        public static bool InputReservationId(out int resId)
+        {
+            Console.Write("\nInput Registration Id: ");
+            string strResId = Console.ReadLine();
+
+            if(!int.TryParse(strResId,out resId))
+            {
+                Console.WriteLine("\n Error, input have to be numbers");
+                return false;
+            }
+            return true;
+        }
+
     }
 }
