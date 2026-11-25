@@ -134,12 +134,12 @@ namespace Internship_3_OOP.Helpers
 
         public static bool InputReservationId(out int resId)
         {
-            Console.Write("\nInput Registration Id: ");
+            Console.Write("\nInput Registration Id or Q to quit: ");
             string strResId = Console.ReadLine();
 
             if(!int.TryParse(strResId,out resId))
             {
-                Console.WriteLine("\n Error, input have to be numbers");
+                Console.WriteLine("\nExiting, didnt entered Id");
                 return false;
             }
             return true;

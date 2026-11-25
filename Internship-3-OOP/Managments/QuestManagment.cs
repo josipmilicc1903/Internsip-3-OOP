@@ -35,7 +35,7 @@ namespace Internship_3_OOP.Managments
                         return;
 
                     default:
-                        Console.WriteLine("Error, wrong input entered\n\n\n");
+                        Console.WriteLine("Error, wrong input entered");
                         break;
                 }
             }
@@ -100,7 +100,7 @@ namespace Internship_3_OOP.Managments
                 switch (input)
                 {
                     case ("1"):
-                        _hotel.PrintReserveationsByUserId(userId);
+                        _hotel.PrintReservationList(_hotel.Reservations.Where(r => r.UserId == userId).ToList());
                         break;
 
                     case ("2"):
@@ -266,18 +266,20 @@ namespace Internship_3_OOP.Managments
 
         public void CancellReservation(int userId)
         {
-            if (!Validators.DoesUserHaveReservation(userId, _hotel.Reservations))
-                return;
+            var list = _hotel.Reservations.Where(r => r.reservationStatus == ReservationStatus.Confirmed && r.UserId == userId).ToList();
 
-            if (!Validators.HasSpecificReservationStatus(userId, ReservationStatus.Confirmed, _hotel.Reservations))
+            if (list.Count == 0)
+            {
+                Console.WriteLine("You don't have any Confirmed reservations");
                 return;
+            }
 
-            _hotel.PrintReserveationsByUserId(userId,ReservationStatus.Confirmed);
+            _hotel.PrintReservationList(list);
 
             if (!InputHelpers.InputReservationId(out int resId))
                 return;
 
-            if (!_hotel.IsValidUserReservation(userId, resId, out Reservation? res))
+            if (!_hotel.IsValidUserReservation(list, resId, out Reservation? res))
                 return;
 
             if (res == null)
