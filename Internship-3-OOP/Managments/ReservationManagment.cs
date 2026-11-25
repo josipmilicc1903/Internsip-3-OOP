@@ -1,0 +1,55 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using Internship_3_OOP.Models;
+using Internship_3_OOP.Helpers;
+
+namespace Internship_3_OOP.Managments
+{
+    internal class ReservationManagment
+    {
+        Hotel _hotel;
+
+        public ReservationManagment(Hotel hotel)
+        {
+            _hotel = hotel;
+        }
+
+        public void RunReservationManagment()
+        {
+            while (true)
+            {
+                string input = Pages.ReservationManagmentPage();
+
+                switch (input)
+                {
+                    case ("1"):
+                        _hotel.PrintReservationList(_hotel.Reservations);
+                        break;
+
+                    case ("2"):
+                        break;
+
+                    case ("3"):
+                        break;
+
+                    case ("4"):
+                        break;
+
+                    case ("5"):
+                        break;
+
+                    case ("6"):
+                        return;
+
+                    default:
+                        Console.WriteLine("Error, wrong input entered");
+                        break;
+                }
+            }
+        }
+
+
+    }
+    
+}

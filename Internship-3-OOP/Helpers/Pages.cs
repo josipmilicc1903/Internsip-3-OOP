@@ -79,6 +79,30 @@
             return option;
         }
 
+        public static string ReservationManagmentPage()
+        {
+            string template = """
+                Search room
+
+                1 - List all reservations
+
+                2 - Add Reservation
+
+                3 - Search reservation
+
+                4 - Edit reservaion
+
+                5 - delete reservation
+
+                6 - Back 
+
+                """;
+
+            string option = InputHelpers.ReturnInput(template);
+            return option;
+
+        }
+
 
 
 

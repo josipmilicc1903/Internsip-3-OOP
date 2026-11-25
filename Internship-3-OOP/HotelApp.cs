@@ -6,7 +6,7 @@ internal class HotelApp
 {
     Hotel _hotel;
     QuestManagment _questManagment;
-    //class manageShifts
+    ReservationManagment _reservationManagment;
     //class manageReservation
     //class manageRoom
     //class favorites
@@ -16,6 +16,7 @@ internal class HotelApp
     {
         _hotel = hotel;
         _questManagment = new QuestManagment(_hotel);
+        _reservationManagment = new ReservationManagment(_hotel);
     }
 
     public void StartHotelApp()
@@ -30,6 +31,7 @@ internal class HotelApp
                     break;
 
                 case ("2"):
+                    _reservationManagment.RunReservationManagment();
                     break;
 
                 case ("3"):
