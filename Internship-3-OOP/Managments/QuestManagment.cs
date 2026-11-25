@@ -128,61 +128,13 @@ namespace Internship_3_OOP.Managments
 
         }
 
-        bool TryGetDate(out DateOnly arriveDate,out DateOnly leaveDate) 
-        {
-            arriveDate = default;
-            leaveDate = default;
-
-            (string strArriveDate, string strLeaveDate) = InputHelpers.InputDates();
-
-            if (!DateOnly.TryParse(strArriveDate, out arriveDate) ||
-                !DateOnly.TryParse(strLeaveDate, out leaveDate))
-            {
-                Console.WriteLine("Error, Wrong date format");
-                return false;
-            }
-
-            if (!Validators.IsValidReservationDate(arriveDate, leaveDate))
-                return false;
-
-            return true;
-        }
-
-        bool TryChooseRoom(DateOnly arriveDate,DateOnly leaveDate,out Room? room)
-        {
-            room = default;
-
-            var roomIdlist = _hotel.ReturnAvailableRoomsId(arriveDate, leaveDate);
-            _hotel.PrintRoomsByIdList(roomIdlist);
-            (bool isTrue, int roomId) = InputHelpers.ChooseRoomIdInput();
-
-            if (!roomIdlist.Contains(roomId))
-            {
-                Console.WriteLine("\nError, you have not chose available Id");
-                return false;
-            }
-
-            if (!isTrue)
-                return false;
-
-            room = _hotel.Rooms.FirstOrDefault(r => r.Id == roomId);
-
-            if (room == null)
-            {
-                Console.WriteLine("\nError, wrong Id input for reservation");
-                return false;
-            }
-
-            return true;
-        }
-
 
         public void CreateReservation(int userId)
         {
-            if (!TryGetDate(out DateOnly arriveDate, out DateOnly leaveDate))
+            if (!_hotel.TryGetDate(out DateOnly arriveDate, out DateOnly leaveDate))
                 return;
 
-            if (!TryChooseRoom(arriveDate, leaveDate, out Room? room))
+            if (!_hotel.TryChooseRoom(arriveDate, leaveDate, out Room? room))
                 return;
 
             if (!InputHelpers.IsVerified("create", "reservation"))

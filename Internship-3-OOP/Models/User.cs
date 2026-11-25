@@ -19,5 +19,10 @@ namespace Internship_3_OOP.Models
             Email = email;
             Password = password;
         }
+
+        public void PrintUser()
+        {
+            Console.WriteLine($"Id {Id} | {FirstName} {LastName} | Birth date: {BirthDate} | Email: {Email}");
+        }
     }
 }

@@ -28,6 +28,7 @@ namespace Internship_3_OOP.Managments
                         break;
 
                     case ("2"):
+                        CreateReservation();
                         break;
 
                     case ("3"):
@@ -49,6 +50,12 @@ namespace Internship_3_OOP.Managments
             }
         }
 
+        public void CreateReservation()
+        {
+            _hotel.PrintuserList(_hotel.Users);
+
+
+        }
 
     }
     
