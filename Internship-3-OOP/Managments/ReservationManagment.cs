@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using Internship_3_OOP.Models;
 using Internship_3_OOP.Helpers;
+using Internship_3_OOP.Enums;
 
 namespace Internship_3_OOP.Managments
 {
@@ -40,6 +41,7 @@ namespace Internship_3_OOP.Managments
                         break;
 
                     case ("5"):
+                        DeleteReservation();
                         break;
 
                     case ("6"):
@@ -114,6 +116,8 @@ namespace Internship_3_OOP.Managments
 
         public void GetReservationById()
         {
+            _hotel.PrintReservationList(_hotel.Reservations);
+
             if (!InputHelpers.InputReservationId(out int resId))
                 return;
 
@@ -125,6 +129,8 @@ namespace Internship_3_OOP.Managments
 
         public void GetReservationsByLastName()
         {
+            _hotel.PrintReservationList(_hotel.Reservations);
+
             Console.Write("Enter last name to find resevrations: ");
             string inputLastName = Console.ReadLine();
 
@@ -139,6 +145,8 @@ namespace Internship_3_OOP.Managments
 
         public void EditReservation()
         {
+            _hotel.PrintReservationList(_hotel.Reservations);
+
             if (!InputHelpers.InputReservationId(out int resId))
                 return;
 
@@ -167,6 +175,36 @@ namespace Internship_3_OOP.Managments
             Room room = _hotel.GetRoomFromId(roomId);
             reservation.EditReservation(arriveDate, leaveDate,room.NightPrice);
             Console.WriteLine("Reservation succesfully edited");
+        }
+
+        public void DeleteReservation()
+        {
+            _hotel.PrintReservationList(_hotel.Reservations);
+
+            if (!InputHelpers.InputReservationId(out int resId))
+                return;
+
+            if (!Validators.DoesReservationIdExists(resId, _hotel.Reservations))
+                return;
+
+            Reservation reservation = _hotel.GetReservationFromId(resId);
+            ReservationStatus status = ReservationStatus.Finished;
+
+            if (!Validators.IsReservationChangable(reservation, "delete"))
+                return;
+
+            if( reservation.reservationStatus == status)
+            {
+                Console.WriteLine("\nError, you can only delete finished reservations");
+                return;
+            }
+
+            if (!InputHelpers.IsVerified("delete", "reservation"))
+                return;
+
+            _hotel.Reservations.Remove(reservation);
+            Console.WriteLine("\nDeleting reservation succesfull");
+
         }
 
     }

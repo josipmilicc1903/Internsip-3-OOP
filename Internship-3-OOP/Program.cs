@@ -42,7 +42,8 @@ namespace Internship_3_OOP
             reservations.Add(new Reservation(10, 4, new DateTime(2026, 12, 5), new DateTime(2026, 12, 8), 480, ReservationStatus.Cancelled));
             reservations.Add(new Reservation(7, 5, new DateTime(2027, 1, 10), new DateTime(2027, 1, 13), 750, ReservationStatus.Confirmed));
             reservations.Add(new Reservation(8, 6, new DateTime(2027, 1, 15), new DateTime(2027, 1, 18), 900, ReservationStatus.Confirmed));
-
+            reservations.Add(new Reservation(9, 1, new DateTime(2026, 10, 5), new DateTime(2026, 10, 9), 320, ReservationStatus.Finished));
+            reservations.Add(new Reservation(10, 3, new DateTime(2026, 11, 10), new DateTime(2026, 11, 14), 560, ReservationStatus.Finished));
 
 
             var hotel = new Hotel(rooms, reservations, users, employees, new List<Shift>());
