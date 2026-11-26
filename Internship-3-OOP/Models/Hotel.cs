@@ -30,10 +30,10 @@ namespace Internship_3_OOP.Models
         }
 
 
-        public List<int> ReturnAvailableRoomsId(DateOnly arriveDate, DateOnly leaveDate)
+        public List<int> ReturnAvailableRoomsId(List<Reservation> reservations, DateOnly arriveDate, DateOnly leaveDate)
         {
             var roomList = new List<int>();
-            var reservationList = Reservations.Where(r =>
+            var reservationList = reservations.Where(r =>
                arriveDate < DateOnly.FromDateTime(r.LeaveDate) &&
                leaveDate > DateOnly.FromDateTime(r.ArriveDate) &&
                r.reservationStatus == ReservationStatus.Confirmed
@@ -87,7 +87,7 @@ namespace Internship_3_OOP.Models
         {
             room = default;
 
-            var roomIdlist = ReturnAvailableRoomsId(arriveDate, leaveDate);
+            var roomIdlist = ReturnAvailableRoomsId(Reservations,arriveDate, leaveDate);
             PrintRoomsByIdList(roomIdlist);
             (bool isTrue, int roomId) = InputHelpers.ChooseRoomIdInput();
 
@@ -161,7 +161,12 @@ namespace Internship_3_OOP.Models
                 user.PrintUser();
             }
         }
-        
 
+        public int GetRoomIdFromReservationId(int resId)
+        {
+            var list = Reservations.Where(r => r.Id == resId).ToList();
+            return list[0].RoomId;
+        }
+        
     }
 }

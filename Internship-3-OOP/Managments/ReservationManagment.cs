@@ -36,6 +36,7 @@ namespace Internship_3_OOP.Managments
                         break;
 
                     case ("4"):
+                        EditReservation();
                         break;
 
                     case ("5"):
@@ -134,6 +135,30 @@ namespace Internship_3_OOP.Managments
 
             _hotel.PrintReservationList(resList);
 
+        }
+
+        public void EditReservation()
+        {
+            if (!InputHelpers.InputReservationId(out int resId))
+                return;
+
+            if (!Validators.DoesReservationIdExists(resId, _hotel.Reservations))
+                return;
+
+            if (!_hotel.TryGetDate(out DateOnly arriveDate, out DateOnly leaveDate)) //vidit da maknemo rezervaciju,provjerimo, pa onnda vratimo
+                return;
+
+            int roomId = _hotel.GetRoomIdFromReservationId(resId);
+            var roomIdList = _hotel.ReturnAvailableRoomsId(_hotel.Reservations.Where(r => r.Id != resId).ToList(),arriveDate, leaveDate);
+
+            if (!roomIdList.Contains(roomId))
+            {
+                Console.WriteLine("\nError, room isn't available on that date");
+                return;
+            }
+
+            if (!InputHelpers.IsVerified("change", "reservation date"))
+                return;            
         }
 
 
