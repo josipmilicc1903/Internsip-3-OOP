@@ -120,6 +120,27 @@
             return option;
         }
 
+        public static string RoomManagmentMenuPage()
+        {
+            string template = """
+                Room Managment
+
+                1 - List all rooms
+
+                2 - Add new room
+
+                3 - Search room
+
+                4 - Delete room
+
+                5 - Exit
+
+                """;
+
+            string option = InputHelpers.ReturnInput(template);
+            return option;
+        }
+
 
 
 
