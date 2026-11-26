@@ -34,6 +34,11 @@ namespace Internship_3_OOP.Models
             return Reservations.Where(r => r.Id == resId).ToList()[0];
         }
 
+        public Room GetRoomFromId(int roomId)
+        {
+            return Rooms.Where(r => r.Id == roomId).ToList()[0];
+        }
+
 
         public List<int> ReturnAvailableRoomsId(List<Reservation> reservations, DateOnly arriveDate, DateOnly leaveDate)
         {

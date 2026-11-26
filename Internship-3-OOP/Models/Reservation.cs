@@ -37,7 +37,7 @@ namespace Internship_3_OOP.Models
         {
             ArriveDate = arriveDate.ToDateTime(new TimeOnly(10, 0));
             LeaveDate = leaveDate.ToDateTime(new TimeOnly(15, 0));
-            Price = Utils.CalculateDays(LeaveDate, ArriveDate) * nightPrice;
+            Price = Utils.CalculateDays(ArriveDate,LeaveDate) * nightPrice;
             LastChanges = DateTime.Now;
         }
 
