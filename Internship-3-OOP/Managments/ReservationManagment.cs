@@ -145,11 +145,12 @@ namespace Internship_3_OOP.Managments
             if (!Validators.DoesReservationIdExists(resId, _hotel.Reservations))
                 return;
 
-            if (!_hotel.TryGetDate(out DateOnly arriveDate, out DateOnly leaveDate)) //vidit da maknemo rezervaciju,provjerimo, pa onnda vratimo
+            if (!_hotel.TryGetDate(out DateOnly arriveDate, out DateOnly leaveDate)) 
                 return;
 
             int roomId = _hotel.GetRoomIdFromReservationId(resId);
-            var roomIdList = _hotel.ReturnAvailableRoomsId(_hotel.Reservations.Where(r => r.Id != resId).ToList(),arriveDate, leaveDate);
+            Reservation reservation = _hotel.GetReservationFromId(resId);
+            var roomIdList = _hotel.ReturnAvailableRoomsId(_hotel.Reservations.Where(r => r != reservation).ToList(),arriveDate, leaveDate);
 
             if (!roomIdList.Contains(roomId))
             {
@@ -158,9 +159,14 @@ namespace Internship_3_OOP.Managments
             }
 
             if (!InputHelpers.IsVerified("change", "reservation date"))
-                return;            
-        }
+                return;
 
+            int price = reservation.Price * Utils.CalculateDays(arriveDate.ToDateTime(new TimeOnly(10, 0)), 
+                leaveDate.ToDateTime(new TimeOnly(15,0)));
+
+            reservation.EditReservation(arriveDate, leaveDate, price);
+            Console.WriteLine("Reservation succesfully edited");
+        }
 
     }
     
