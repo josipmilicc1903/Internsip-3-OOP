@@ -214,7 +214,10 @@ namespace Internship_3_OOP.Managments
 
         }
 
-
+        public void DeleteRoom()
+        {
+            
+        }
 
     }
 }

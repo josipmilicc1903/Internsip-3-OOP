@@ -179,5 +179,15 @@ namespace Internship_3_OOP.Helpers
             return filtrate.Count > 0;
         }
 
+        public static bool HasRoomReservationStatus(List<Reservation> reservations,int roomId,ReservationStatus status)
+        {
+            foreach(var reservation in reservations)
+            {
+                if (reservation.RoomId == roomId && reservation.reservationStatus == status)
+                    return true;
+            }
+            return false;
+        }
+
     }
 }

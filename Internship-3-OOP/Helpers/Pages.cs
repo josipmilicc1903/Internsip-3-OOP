@@ -67,9 +67,9 @@
             string template = """
                 Search room
 
-                1 - By Room Number
+                1 - Search by Room Number
 
-                2 - By Category
+                2 - Search by Category
 
                 3 - Back 
 
@@ -141,9 +141,22 @@
             return option;
         }
 
+        public static string DeleteRoomMenu()
+        {
+            string template = """
+                Delete room
 
+                1 - Delete by Room Number
 
+                2 - Delete by Category
 
+                3 - Back 
+
+                """;
+
+            string option = InputHelpers.ReturnInput(template);
+            return option;
+        }
 
 
     }

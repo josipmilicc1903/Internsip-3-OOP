@@ -36,6 +36,7 @@ namespace Internship_3_OOP.Managments
                         break;
 
                     case ("4"):
+                        DeleteRooms();
                         break;
 
                     case ("5"):
@@ -99,6 +100,61 @@ namespace Internship_3_OOP.Managments
                         break;
                 }
             }
+        }
+
+
+        public void DeleteRooms()
+        {
+            while (true)
+            {
+                string input = Pages.DeleteRoomMenu();
+
+                switch (input)
+                {
+                    case ("1"):
+                        DeleteRoomByRoomNumber();
+                        break;
+
+                    case ("2"):
+                        break;
+
+                    case ("3"):
+                        return;
+
+                    default:
+                        Console.WriteLine("\nError, wrong key entered");
+                        break;
+                }
+            }
+        }
+
+        public void DeleteRoomByRoomNumber()
+        {
+            PrintAllRooms();
+
+            if (!InputHelpers.GetRoomNumber(out int roomNum))
+                return;
+
+            if (!Validators.DoesRoomNumberExistInList(roomNum, _hotel.Rooms))
+            {
+                Console.WriteLine("Error, entered non existend number");
+                return;
+            }
+
+            var room = _hotel.GetRoomFromRoomNumber(roomNum);
+
+            if (Validators.HasRoomReservationStatus(_hotel.Reservations, room.Id, Enums.ReservationStatus.Confirmed))
+            {
+                Console.WriteLine("\nError, room has confirmed reservation");
+                return;
+            }
+           
+            if (!InputHelpers.IsVerified("delete", "room"))
+                return;
+
+            _hotel.Rooms.Remove(room);
+            Console.WriteLine("\nRoom has been sucesfully deleted");
+            
         }
 
 

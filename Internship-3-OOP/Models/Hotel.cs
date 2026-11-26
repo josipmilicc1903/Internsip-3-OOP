@@ -39,6 +39,11 @@ namespace Internship_3_OOP.Models
             return Rooms.Where(r => r.Id == roomId).ToList()[0];
         }
 
+        public Room GetRoomFromRoomNumber(int roomNum)
+        {
+            return Rooms.Where(r => r.RoomNumber == roomNum).ToList()[0];
+        }
+
 
         public List<int> ReturnAvailableRoomsId(List<Reservation> reservations, DateOnly arriveDate, DateOnly leaveDate)
         {
@@ -182,9 +187,7 @@ namespace Internship_3_OOP.Models
         public void SearchRoomsByRoomNumber()
         {
             if (!InputHelpers.GetRoomNumber(out int roomNum))
-            {
                 return;
-            }
 
             foreach (var room in Rooms)
             {
