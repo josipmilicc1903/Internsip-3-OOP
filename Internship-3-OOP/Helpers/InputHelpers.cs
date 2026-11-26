@@ -104,14 +104,14 @@ namespace Internship_3_OOP.Helpers
 
         public static bool GetRoomNumber(out int roomNum)
         {
-            Console.Write("Enter Room number: ");
+            Console.Write("\nEnter Room number: ");
             string roomNumber = Console.ReadLine();
 
             roomNum = 0;
 
             if (!int.TryParse(roomNumber, out roomNum))
             {
-                Console.WriteLine("Eror, Enter ");
+                Console.WriteLine("Eror, Enter number");
                 return false; ;
             }
 
@@ -155,6 +155,66 @@ namespace Internship_3_OOP.Helpers
                 Console.WriteLine("\nExiting, didnt entered Id");
                 return false;
             }
+            return true;
+        }
+
+        public static List<string> AddRoomInput()
+        {
+            Console.Write("\nEnter new Room number: ");
+            string roomNumber = Console.ReadLine();
+
+            Console.Write("\nEnter floor: ");
+            string floor = Console.ReadLine();
+
+            Console.Write("\nEnter Room category: ");
+            string category = Console.ReadLine();
+
+            Console.Write("\nEnter price per night: ");
+            string priceOneNight = Console.ReadLine();
+
+            Console.Write("\nEnter Room capacity: ");
+            string capacity = Console.ReadLine();
+
+
+            return new List<string> {roomNumber.Trim(),floor.Trim(),category.Trim(),priceOneNight.Trim(),capacity.Trim()};
+        }
+
+
+        public static bool IsGoodRoomInputAdd(List<string> dataList,out (int roomNum,int floor,RoomCategory category,int capacity, int price) data)
+        {
+            data = (0, 0, RoomCategory.Standard, 0, 0);
+
+            if (!int.TryParse(dataList[0], out int roomNum))
+            {
+                Console.WriteLine("\nError, Enter number for room number");
+                return false; 
+            }
+
+            if (!int.TryParse(dataList[1], out int floor))
+            {
+                Console.WriteLine("\nError, Enter number for floor");
+                return false; 
+            }
+
+            if (!Enum.TryParse(dataList[2], true, out RoomCategory category))
+            {
+                Console.WriteLine("\nError, Enter valid category for room");
+                return false;
+            }
+
+            if (!int.TryParse(dataList[3], out int price))
+            {
+                Console.WriteLine("\nError, Enter number for price");
+                return false;
+            }
+
+            if (!int.TryParse(dataList[4], out int capacity))
+            {
+                Console.WriteLine("\nError, Enter number for room capacity");
+                return false; 
+            }
+
+            data = (roomNum, floor, category,price, capacity);
             return true;
         }
 

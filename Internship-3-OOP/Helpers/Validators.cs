@@ -173,6 +173,11 @@ namespace Internship_3_OOP.Helpers
             return false;
         }
 
+        public static bool DoesRoomNumberExistInList(int roomNumber,List<Room> rooms)
+        {
+            var filtrate = rooms.Where(r => r.RoomNumber == roomNumber).ToList();
+            return filtrate.Count > 0;
+        }
 
     }
 }

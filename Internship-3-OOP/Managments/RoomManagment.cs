@@ -8,11 +8,11 @@ namespace Internship_3_OOP.Managments
 {
     internal class RoomManagment
     {
-        Hotel hotel;
+        Hotel _hotel;
 
         public RoomManagment(Hotel hotel)
         {
-            this.hotel = hotel;
+            _hotel = hotel;
         }
 
         public void RunRoomManagment()
@@ -24,9 +24,11 @@ namespace Internship_3_OOP.Managments
                 switch (input)
                 {
                     case ("1"):
+                        PrintAllRooms();
                         break;
 
                     case ("2"):
+                        AddNewRoom();
                         break;
 
                     case ("3"):
@@ -43,6 +45,36 @@ namespace Internship_3_OOP.Managments
                         break;
                 }
             }
+        }
+
+        public void PrintAllRooms()
+        {
+            foreach (var room in _hotel.Rooms)
+                room.PrintRoom(room.GetReservationCount(_hotel.Reservations));
+        }
+
+        public void AddNewRoom()
+        {
+            var dataList = InputHelpers.AddRoomInput();
+
+            if (!InputHelpers.IsGoodRoomInputAdd(dataList,out var tuple))
+                return;
+
+            if (Validators.DoesRoomNumberExistInList(tuple.roomNum, _hotel.Rooms)){
+                Console.WriteLine("\nError, you have entered room number that already exists");
+                return;
+            }
+
+            if (!InputHelpers.IsVerified("add", "room"))
+                return;
+
+            Room room = new Room(tuple.roomNum, tuple.floor, tuple.category, tuple.price, tuple.capacity);
+            _hotel.Rooms.Add(room);
+            Console.WriteLine("\nRoom succesfully added");
+
+
+
+
             
         }
     }

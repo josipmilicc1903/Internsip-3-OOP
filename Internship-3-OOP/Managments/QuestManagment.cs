@@ -193,9 +193,10 @@ namespace Internship_3_OOP.Managments
                 {
                     int reservationCount = room.GetReservationCount(_hotel.Reservations);
                     room.PrintRoom(reservationCount);
-                    break;
+                    return;
                 }
             }
+            Console.WriteLine("\nYou have enntered non existent room number");
         }
 
         public void SearchRoomsByCategory()
