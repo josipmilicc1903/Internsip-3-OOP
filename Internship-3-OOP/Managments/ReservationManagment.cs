@@ -153,11 +153,17 @@ namespace Internship_3_OOP.Managments
             if (!Validators.DoesReservationIdExists(resId, _hotel.Reservations))
                 return;
 
+            Reservation reservation = _hotel.GetReservationFromId(resId);
+            
+            if(reservation.ArriveDate < DateTime.Now)
+            {
+                Console.WriteLine("\nCannot change reservations that are active or in past");
+                return;
+            }
+
             if (!_hotel.TryGetDate(out DateOnly arriveDate, out DateOnly leaveDate)) 
                 return;
 
-
-            Reservation reservation = _hotel.GetReservationFromId(resId);
             int roomId = _hotel.GetRoomIdFromReservationId(resId);
             var roomIdList = _hotel.ReturnAvailableRoomsId(_hotel.Reservations.Where(r => r != reservation).ToList(),arriveDate, leaveDate);
 
@@ -176,6 +182,8 @@ namespace Internship_3_OOP.Managments
             reservation.EditReservation(arriveDate, leaveDate,room.NightPrice);
             Console.WriteLine("Reservation succesfully edited");
         }
+
+
 
         public void DeleteReservation()
         {
