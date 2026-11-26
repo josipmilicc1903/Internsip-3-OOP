@@ -32,6 +32,7 @@ namespace Internship_3_OOP.Managments
                         break;
 
                     case ("3"):
+                        SearchRooms();
                         break;
 
                     case ("4"):
@@ -72,10 +73,34 @@ namespace Internship_3_OOP.Managments
             _hotel.Rooms.Add(room);
             Console.WriteLine("\nRoom succesfully added");
 
-
-
-
-            
         }
+
+        public void SearchRooms()
+        {
+            while (true)
+            {
+                string input = Pages.SearchRoomMenu();
+
+                switch (input)
+                {
+                    case ("1"):
+                        _hotel.SearchRoomsByRoomNumber();
+                        break;
+
+                    case ("2"):
+                        _hotel.SearchRoomsByCategory();
+                        break;
+
+                    case ("3"):
+                        return;
+
+                    default:
+                        Console.WriteLine("\nError, wrong key entered");
+                        break;
+                }
+            }
+        }
+
+
     }
 }

@@ -163,11 +163,11 @@ namespace Internship_3_OOP.Managments
                 switch (input)
                 {
                     case ("1"):
-                        SearchRoomsByRoomNumber();
+                        _hotel.SearchRoomsByRoomNumber();
                         break;
 
                     case ("2"):
-                        SearchRoomsByCategory();
+                        _hotel.SearchRoomsByCategory();
                         break;
 
                     case ("3"):
@@ -177,42 +177,6 @@ namespace Internship_3_OOP.Managments
                         Console.WriteLine("Error, wrong key entered");
                         break;
 
-                }
-            }
-        }
-
-        public void SearchRoomsByRoomNumber()
-        {
-            if(!InputHelpers.GetRoomNumber(out int roomNum)){
-                return;
-            }
-
-            foreach(var room in _hotel.Rooms)
-            {
-                if (room.RoomNumber == roomNum)
-                {
-                    int reservationCount = room.GetReservationCount(_hotel.Reservations);
-                    room.PrintRoom(reservationCount);
-                    return;
-                }
-            }
-            Console.WriteLine("\nYou have enntered non existent room number");
-        }
-
-        public void SearchRoomsByCategory()
-        {
-
-            if(!InputHelpers.GetRoomcategory(out RoomCategory category)){
-                return;
-            }
-
-            foreach (var room in _hotel.Rooms)
-            {
-                if (room.Category == category)
-                {
-                    int reservationCount = room.GetReservationCount(_hotel.Reservations);
-                    room.PrintRoom(reservationCount);
-                    
                 }
             }
         }

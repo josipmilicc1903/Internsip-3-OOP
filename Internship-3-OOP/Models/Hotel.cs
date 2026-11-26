@@ -177,6 +177,45 @@ namespace Internship_3_OOP.Models
             var list = Reservations.Where(r => r.Id == resId).ToList();
             return list[0].RoomId;
         }
-        
+
+
+        public void SearchRoomsByRoomNumber()
+        {
+            if (!InputHelpers.GetRoomNumber(out int roomNum))
+            {
+                return;
+            }
+
+            foreach (var room in Rooms)
+            {
+                if (room.RoomNumber == roomNum)
+                {
+                    int reservationCount = room.GetReservationCount(Reservations);
+                    room.PrintRoom(reservationCount);
+                    return;
+                }
+            }
+            Console.WriteLine("\nYou have enntered non existent room number");
+        }
+
+        public void SearchRoomsByCategory()
+        {
+
+            if (!InputHelpers.GetRoomcategory(out RoomCategory category))
+            {
+                return;
+            }
+
+            foreach (var room in Rooms)
+            {
+                if (room.Category == category)
+                {
+                    int reservationCount = room.GetReservationCount(Reservations);
+                    room.PrintRoom(reservationCount);
+
+                }
+            }
+        }
+
     }
 }
