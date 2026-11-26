@@ -81,6 +81,35 @@ namespace Internship_3_OOP.Managments
             Console.WriteLine($"\nReservation succesfully made, Price: {price} Euro ");
         }
 
+        public void SearchReservationMenu()
+        {
+            while (true)
+            {
+                string input = Pages.SearchReservationMenuPage();
+
+                switch (input)
+                {
+                    case ("1"):
+                        break;
+
+                    case ("2"):
+                        break;
+
+                    case ("3"):
+                        return;
+
+                    default:
+                        Console.WriteLine("Error, wrong input entered");
+                        break;
+
+                }
+                    
+            }
+
+        }
+
+
+
     }
     
 }

@@ -86,7 +86,7 @@
 
                 1 - List all reservations
 
-                2 - Add Reservation
+                2 - Create Reservation
 
                 3 - Search reservation
 
@@ -101,6 +101,22 @@
             string option = InputHelpers.ReturnInput(template);
             return option;
 
+        }
+
+        public static string SearchReservationMenuPage()
+        {
+            string template = """
+                        Search Reservation
+
+                        1 - Search by Id
+
+                        2 - Search by QuestLastName
+
+                        3 - Exit to previous Menu
+                """;
+
+            string option = InputHelpers.ReturnInput(template);
+            return option;
         }
 
 
