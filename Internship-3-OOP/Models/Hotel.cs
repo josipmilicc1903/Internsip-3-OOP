@@ -150,7 +150,7 @@ namespace Internship_3_OOP.Models
                 return true;
             }
             res = null;
-            Console.WriteLine("Error, wrong key entered");
+            Console.WriteLine("\nError, wrong key entered");
             return false;
         }
 
@@ -161,6 +161,7 @@ namespace Internship_3_OOP.Models
                 user.PrintUser();
             }
         }
+        
 
     }
 }

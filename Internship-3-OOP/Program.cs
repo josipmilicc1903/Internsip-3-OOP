@@ -34,8 +34,18 @@ namespace Internship_3_OOP
             employees.Add(new Employee("Ana", "Basic", new DateOnly(2001, 8, 25), GenderType.Female, "Chef"));
 
 
+            List<Reservation> reservations = new List<Reservation>();
 
-            var hotel = new Hotel(rooms, new List<Reservation>(), users, employees, new List<Shift>());
+            reservations.Add(new Reservation(7, 1, new DateTime(2026, 12, 1), new DateTime(2026, 12, 5), 320, ReservationStatus.Confirmed));
+            reservations.Add(new Reservation(8, 2, new DateTime(2026, 12, 3), new DateTime(2026, 12, 7), 360, ReservationStatus.Confirmed));
+            reservations.Add(new Reservation(9, 3, new DateTime(2026, 12, 10), new DateTime(2026, 12, 14), 560, ReservationStatus.Confirmed));
+            reservations.Add(new Reservation(10, 4, new DateTime(2026, 12, 5), new DateTime(2026, 12, 8), 480, ReservationStatus.Cancelled));
+            reservations.Add(new Reservation(7, 5, new DateTime(2027, 1, 10), new DateTime(2027, 1, 13), 750, ReservationStatus.Confirmed));
+            reservations.Add(new Reservation(8, 6, new DateTime(2027, 1, 15), new DateTime(2027, 1, 18), 900, ReservationStatus.Confirmed));
+
+
+
+            var hotel = new Hotel(rooms, reservations, users, employees, new List<Shift>());
             var app = new HotelApp(hotel);
             app.StartHotelApp();
         }

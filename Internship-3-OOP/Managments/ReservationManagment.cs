@@ -32,6 +32,7 @@ namespace Internship_3_OOP.Managments
                         break;
 
                     case ("3"):
+                        SearchReservationMenu();
                         break;
 
                     case ("4"):
@@ -90,9 +91,11 @@ namespace Internship_3_OOP.Managments
                 switch (input)
                 {
                     case ("1"):
+                        GetReservationById();
                         break;
 
                     case ("2"):
+                        GetReservationsByLastName();
                         break;
 
                     case ("3"):
@@ -108,6 +111,30 @@ namespace Internship_3_OOP.Managments
 
         }
 
+        public void GetReservationById()
+        {
+            if (!InputHelpers.InputReservationId(out int resId))
+                return;
+
+            if (!Validators.DoesReservationIdExists(resId,_hotel.Reservations))
+                return;
+
+            _hotel.PrintReservationList(_hotel.Reservations.Where(r => r.Id == resId).ToList());
+        }
+
+        public void GetReservationsByLastName()
+        {
+            Console.Write("Enter last name to find resevrations: ");
+            string inputLastName = Console.ReadLine();
+
+            if (!Validators.DoesLastNameExists(inputLastName.Trim(), _hotel.Users, out int userId))
+                return;
+
+            var resList = _hotel.Reservations.Where(r => r.UserId == userId).ToList();
+
+            _hotel.PrintReservationList(resList);
+
+        }
 
 
     }

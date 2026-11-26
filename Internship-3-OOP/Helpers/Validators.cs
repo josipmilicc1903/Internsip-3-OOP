@@ -147,5 +147,30 @@ namespace Internship_3_OOP.Helpers
             Console.WriteLine($"User dos not have {status} reservation");
             return false;
         }
+
+        public static bool DoesReservationIdExists(int resId,List<Reservation> reservations)
+        {
+            if (reservations.FirstOrDefault(r => r.Id == resId) != null)
+                return true;
+
+            Console.WriteLine("Error, Reservation Id does not exist");
+            return false;
+        }
+
+        public static bool DoesLastNameExists(string lastName,List<User> users,out int userId)
+        {
+            foreach (var user in users)
+            {
+                if (user.LastName == lastName)
+                {
+                    userId = user.Id;
+                    return true;
+
+                }
+            }
+            userId = 0;
+            Console.WriteLine("\nError, Last name does not exist");
+            return false;
+        }
     }
 }

@@ -106,18 +106,21 @@
         public static string SearchReservationMenuPage()
         {
             string template = """
-                        Search Reservation
+                Search Reservation
 
-                        1 - Search by Id
+                1 - Search by Id
 
-                        2 - Search by QuestLastName
+                2 - Search by Last name
 
-                        3 - Exit to previous Menu
+                3 - Exit to previous menu
+
                 """;
 
             string option = InputHelpers.ReturnInput(template);
             return option;
         }
+
+
 
 
 
