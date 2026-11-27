@@ -70,7 +70,7 @@ namespace Internship_3_OOP.Managments
             if (!InputHelpers.IsVerified("create", "user"))
                 return;
 
-            _hotel.Users.Add(new User(dataList[1], dataList[2], birthDate, dataList[3], dataList[4]));
+            _hotel.Users.Add(new User(dataList[0], dataList[1], birthDate, dataList[3], dataList[4]));
             Console.WriteLine("\nUser succesfully created");
             
         }
