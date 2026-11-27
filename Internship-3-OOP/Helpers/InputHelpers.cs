@@ -219,7 +219,7 @@ namespace Internship_3_OOP.Helpers
         }
 
 
-        public static List<string> AddStaffInput()
+        public static List<string> AddStaffInput(List<JobType> jobs)
         {
             Console.Write("\nEnter staff First name: ");
             string firstName = Console.ReadLine();
@@ -232,6 +232,8 @@ namespace Internship_3_OOP.Helpers
 
             Console.Write("\nEnter staff gender: ");
             string gender = Console.ReadLine();
+
+            Utils.PrintAllJobTypes(jobs);
 
             Console.Write("\nEnter staff job type: ");
             string jobType = Console.ReadLine();

@@ -11,7 +11,15 @@ namespace Internship_3_OOP.Helpers
         public static int CalculateDays(DateTime date1,DateTime date2)
         {
             return (date2.Date - date1.Date).Days;
-        }  
+        }
+
+        public static void PrintAllJobTypes(List<JobType> jobs)
+        {
+            Console.Write("\n\nJob list: ");
+            foreach (var job in jobs)
+                Console.Write($"{job}  ");
+            Console.WriteLine("\n");
+        }
 
     }
 }

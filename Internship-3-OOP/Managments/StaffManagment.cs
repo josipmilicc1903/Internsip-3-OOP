@@ -63,7 +63,8 @@ namespace Internship_3_OOP.Managments
 
         public void AddNewStaffMember()
         {
-            List <string> dataList = InputHelpers.AddStaffInput();
+            List<JobType> jobs = Enum.GetValues<JobType>().ToList();
+            List <string> dataList = InputHelpers.AddStaffInput(jobs);
 
             if(!InputHelpers.IsGoodStaffInputAdd(dataList, out var data))
                 return;
