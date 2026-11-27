@@ -29,5 +29,13 @@ namespace Internship_3_OOP.Helpers
             Console.WriteLine("\n");
         }
 
+        public static void PrintAllRoomCategories(List<RoomCategory> roomCategoryList)
+        {
+            Console.Write("\n\nRoom category list: ");
+            foreach (var job in roomCategoryList)
+                Console.Write($"{job}  ");
+            Console.WriteLine("\n");
+        }
+
     }
 }

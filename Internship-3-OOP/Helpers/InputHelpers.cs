@@ -158,13 +158,15 @@ namespace Internship_3_OOP.Helpers
             return true;
         }
 
-        public static List<string> AddRoomInput()
+        public static List<string> AddRoomInput(List<RoomCategory> categories)
         {
             Console.Write("\nEnter new Room number: ");
             string roomNumber = Console.ReadLine();
 
             Console.Write("\nEnter floor: ");
             string floor = Console.ReadLine();
+
+            Utils.PrintAllRoomCategories(categories);
 
             Console.Write("\nEnter Room category: ");
             string category = Console.ReadLine();
@@ -196,7 +198,8 @@ namespace Internship_3_OOP.Helpers
                 return false; 
             }
 
-            if (!Enum.TryParse(dataList[2], true, out RoomCategory category))
+            if (!Enum.TryParse(dataList[2], true, out RoomCategory category) ||
+                !Enum.IsDefined(category))
             {
                 Console.WriteLine("\nError, Enter valid category for room");
                 return false;
@@ -256,13 +259,15 @@ namespace Internship_3_OOP.Helpers
                 return false;
             }
 
-            if (!Enum.TryParse<GenderType>(dataList[3], true, out GenderType gender))
+            if(!Enum.TryParse<GenderType>(dataList[3], true, out GenderType gender)
+                 || !Enum.IsDefined(gender))
             {
                 Console.WriteLine("\nError, invalid gender");
                 return false;
             }
 
-            if (!Enum.TryParse<JobType>(dataList[4], true, out JobType job))
+            if (!Enum.TryParse<JobType>(dataList[4], true, out JobType job)
+                || !Enum.IsDefined(job))
             {
                 Console.WriteLine("\nError, invalid job type");
                 return false;

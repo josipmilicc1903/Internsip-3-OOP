@@ -1,8 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Internship_3_OOP.Enums;
 using Internship_3_OOP.Helpers;
 using Internship_3_OOP.Models;
+using System;
+using System.Collections.Generic;
+using System.Text;
 
 namespace Internship_3_OOP.Managments
 {
@@ -57,7 +58,8 @@ namespace Internship_3_OOP.Managments
 
         public void AddNewRoom()
         {
-            var dataList = InputHelpers.AddRoomInput();
+            List<RoomCategory> roomCategories = Enum.GetValues<RoomCategory>().ToList();
+            var dataList = InputHelpers.AddRoomInput(roomCategories);
 
             if (!InputHelpers.IsGoodRoomInputAdd(dataList,out var tuple))
                 return;
