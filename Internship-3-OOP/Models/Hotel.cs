@@ -343,6 +343,17 @@ namespace Internship_3_OOP.Models
 
         }
 
+        public void UpdateReservationStatus()
+        {
+            foreach(var reservation in Reservations)
+            {
+                if (reservation.LeaveDate < DateTime.Now && reservation.reservationStatus == ReservationStatus.Confirmed)
+                {
+                    reservation.reservationStatus = ReservationStatus.Finished;
+                }
+            }
+        }
+
 
     }
 }

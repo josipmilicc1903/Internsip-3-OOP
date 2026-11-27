@@ -133,7 +133,7 @@ namespace Internship_3_OOP.Helpers
             {
                 return true;
             }
-            Console.WriteLine($"\nCan't {action} reservation inside 48 hours");
+            Console.WriteLine($"\nCan't {action} reservation inside 48 hours or in past");
             return false;
         }
 

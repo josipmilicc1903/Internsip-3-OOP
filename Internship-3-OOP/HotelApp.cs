@@ -23,6 +23,7 @@ internal class HotelApp
 
     public void StartHotelApp()
     {
+        _hotel.UpdateReservationStatus();
         while (true)
         {
             string input = Pages.PrintMainMenu();
@@ -53,4 +54,5 @@ internal class HotelApp
             }
         }
     }
+
 }
