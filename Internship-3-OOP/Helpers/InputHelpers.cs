@@ -218,5 +218,56 @@ namespace Internship_3_OOP.Helpers
             return true;
         }
 
+
+        public static List<string> AddStaffInput()
+        {
+            Console.Write("\nEnter staff First name: ");
+            string firstName = Console.ReadLine();
+
+            Console.Write("\nEnter staff Last name: ");
+            string lastName = Console.ReadLine();
+
+            Console.Write("\nEnter staff date of birth: ");
+            string birthDate = Console.ReadLine();
+
+            Console.Write("\nEnter staff gender: ");
+            string gender = Console.ReadLine();
+
+            Console.Write("\nEnter staff job type: ");
+            string jobType = Console.ReadLine();
+
+
+            return new List<string> { firstName.Trim(), lastName.Trim(), birthDate.Trim(), gender.Trim(), jobType.Trim() };
+
+        }
+
+        public static bool IsGoodStaffInputAdd(List <string> dataList,out (DateOnly birthDate,GenderType gender,JobType jobType) data)
+        {
+            data = (default, GenderType.Male, JobType.Chef);
+
+            if (!Validators.IsGoodDateInput(dataList[2],out DateOnly date))
+                return false;
+
+            if (!Validators.IsOverCertainAge(date, 15))
+            {
+                Console.WriteLine("\nError, person is not over 15");
+                return false;
+            }
+
+            if (!Enum.TryParse<GenderType>(dataList[3], true, out GenderType gender))
+            {
+                Console.WriteLine("\nError, invalid gender");
+                return false;
+            }
+
+            if (!Enum.TryParse<JobType>(dataList[4], true, out JobType job))
+            {
+                Console.WriteLine("\nError, invalid job type");
+                return false;
+            }
+            data = (date, gender, job);
+            return true;
+        }
+
     }
 }

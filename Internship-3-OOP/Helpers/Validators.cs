@@ -33,9 +33,9 @@ namespace Internship_3_OOP.Helpers
         }
 
 
-        public static bool IsGoodDateInput(string date)
+        public static bool IsGoodDateInput(string strDate,out DateOnly date)
         {
-            if (DateOnly.TryParse(date, out DateOnly result))
+            if (DateOnly.TryParse(strDate, out date))
             {
                 return true;
             }
@@ -45,9 +45,9 @@ namespace Internship_3_OOP.Helpers
 
         }
 
-        public static bool IsOverAge(DateOnly birthDate)
+        public static bool IsOverCertainAge(DateOnly birthDate,int parameter)
         {
-            return birthDate <= DateOnly.FromDateTime(DateTime.Today).AddYears(-18);
+            return birthDate <= DateOnly.FromDateTime(DateTime.Today).AddYears(-parameter);
         }
 
         public static bool IsValidEmail(string email,List<User> users)

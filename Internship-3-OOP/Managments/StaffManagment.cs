@@ -31,6 +31,7 @@ namespace Internship_3_OOP.Managments
                         break;
 
                     case ("3"):
+                        CreateNewStaffMember();
                         break;
 
                     case ("4"):
@@ -45,8 +46,17 @@ namespace Internship_3_OOP.Managments
 
         public void CreateNewStaffMember()
         {
+            List <string> dataList = InputHelpers.AddStaffInput();
 
+            if(!InputHelpers.IsGoodStaffInputAdd(dataList, out var data))
+                return;
 
+            if (!InputHelpers.IsVerified("add", "staff"))
+                return;
+
+            Staff staff = new Staff(dataList[0], dataList[1], data.birthDate, data.gender, data.jobType);
+            _hotel.StaffMembers.Add(staff);
+            Console.WriteLine("\nStaff member succesfully added");
         }
 
 

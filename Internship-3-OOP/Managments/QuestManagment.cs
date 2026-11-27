@@ -61,8 +61,11 @@ namespace Internship_3_OOP.Managments
             if (!Validators.IsVerifiedPassword(dataList[4], dataList[5]))
                 return;
 
-            if (!Validators.IsOverAge(birthDate))
+            if (!Validators.IsOverCertainAge(birthDate, 18))
+            {
+                Console.WriteLine("\nError, user is underage");
                 return;
+            }
 
             if (!InputHelpers.IsVerified("create", "user"))
                 return;
