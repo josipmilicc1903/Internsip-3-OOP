@@ -25,13 +25,14 @@ namespace Internship_3_OOP.Managments
                 switch (input)
                 {
                     case ("1"):
+                        PrintAllShifts();
                         break;
 
                     case ("2"):
                         break;
 
                     case ("3"):
-                        CreateNewStaffMember();
+                        AddNewStaffMember();
                         break;
 
                     case ("4"):
@@ -44,7 +45,23 @@ namespace Internship_3_OOP.Managments
             }
         }
 
-        public void CreateNewStaffMember()
+        public void PrintAllShifts()
+        {
+            foreach(var shift in _hotel.Shifts)
+            {
+                Console.WriteLine($"Shift: {shift.ShiftName}   {shift.ShiftDate}\n");
+                _hotel.PrintStaffByIdList(shift.StaffMembersId);
+                Console.WriteLine("\n\n\n");
+            }
+        }
+
+
+        public void CreateNewShift()
+        {
+            
+        }
+
+        public void AddNewStaffMember()
         {
             List <string> dataList = InputHelpers.AddStaffInput();
 

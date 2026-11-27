@@ -23,5 +23,10 @@ namespace Internship_3_OOP.Models
             Job = job;
         }
 
+        public void PrintStaff()
+        {
+            Console.WriteLine($"{Job}: {FirstName} {Lastname} ({Birthdate})");
+        }
+
     }
 }

@@ -29,8 +29,8 @@ namespace Internship_3_OOP
             List<Staff> staffMembers = new List<Staff>();
             staffMembers.Add(new Staff("Marijan", "Mrkonjic", new DateOnly(2002, 2, 2), GenderType.Male, JobType.Chef));
             staffMembers.Add(new Staff("Petra", "Kovacevic", new DateOnly(1998, 6, 14), GenderType.Female, JobType.HouseKeeper));
-            staffMembers.Add(new Staff("Ante", "Peric", new DateOnly(1995, 9, 21), GenderType.Male, JobType.Chef));
-            staffMembers.Add(new Staff("Luka", "Maric", new DateOnly(1999, 3, 17), GenderType.Male, JobType.HouseKeeper));
+            staffMembers.Add(new Staff("Ante", "Peric", new DateOnly(1995, 9, 21), GenderType.Male, JobType.HouseKeeper));
+            staffMembers.Add(new Staff("Luka", "Maric", new DateOnly(1999, 3, 17), GenderType.Male, JobType.Receptionist));
             staffMembers.Add(new Staff("Ana", "Basic", new DateOnly(2001, 8, 25), GenderType.Female, JobType.Chef));
 
 
@@ -45,8 +45,10 @@ namespace Internship_3_OOP
             reservations.Add(new Reservation(9, 1, new DateTime(2026, 10, 5), new DateTime(2026, 10, 9), 320, ReservationStatus.Finished));
             reservations.Add(new Reservation(10, 3, new DateTime(2026, 11, 10), new DateTime(2026, 11, 14), 560, ReservationStatus.Finished));
 
+            List<Shift> shifts = new List<Shift>();
+            shifts.Add(new Shift(ShiftName.Day, new DateOnly(2026, 11, 10), new List<int> { 11, 12, 13, 14 }));
 
-            var hotel = new Hotel(rooms, reservations, users, staffMembers, new List<Shift>());
+            var hotel = new Hotel(rooms, reservations, users, staffMembers, shifts);
             var app = new HotelApp(hotel);
             app.StartHotelApp();
         }

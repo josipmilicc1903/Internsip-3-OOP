@@ -220,5 +220,16 @@ namespace Internship_3_OOP.Models
             }
         }
 
+        public void PrintStaffByIdList(List<int> staffIdList)
+        {
+            foreach(var staff in StaffMembers)
+            {
+                bool doesContain = staffIdList.Contains(staff.Id);
+                if (doesContain)
+                    staff.PrintStaff();
+            }
+
+        }
+
     }
 }
