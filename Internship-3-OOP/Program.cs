@@ -26,12 +26,12 @@ namespace Internship_3_OOP
             users.Add(new User("Marin", "Basic", new DateOnly(1995, 4, 23), "marin.basic@gmail.com", "marin123"));
 
 
-            List<Staff> staff = new List<Staff>();
-            staff.Add(new Staff("Marijan", "Mrkonjic", new DateOnly(2002, 2, 2), GenderType.Male, "Receptionist"));
-            staff.Add(new Staff("Petra", "Kovacevic", new DateOnly(1998, 6, 14), GenderType.Female, "Cleaner"));
-            staff.Add(new Staff("Ante", "Peric", new DateOnly(1995, 9, 21), GenderType.Male, "Chef"));
-            staff.Add(new Staff("Luka", "Maric", new DateOnly(1999, 3, 17), GenderType.Male, "Cleaner"));
-            staff.Add(new Staff("Ana", "Basic", new DateOnly(2001, 8, 25), GenderType.Female, "Chef"));
+            List<Staff> staffMembers = new List<Staff>();
+            staffMembers.Add(new Staff("Marijan", "Mrkonjic", new DateOnly(2002, 2, 2), GenderType.Male, "Receptionist"));
+            staffMembers.Add(new Staff("Petra", "Kovacevic", new DateOnly(1998, 6, 14), GenderType.Female, "Cleaner"));
+            staffMembers.Add(new Staff("Ante", "Peric", new DateOnly(1995, 9, 21), GenderType.Male, "Chef"));
+            staffMembers.Add(new Staff("Luka", "Maric", new DateOnly(1999, 3, 17), GenderType.Male, "Cleaner"));
+            staffMembers.Add(new Staff("Ana", "Basic", new DateOnly(2001, 8, 25), GenderType.Female, "Chef"));
 
 
             List<Reservation> reservations = new List<Reservation>();
@@ -46,7 +46,7 @@ namespace Internship_3_OOP
             reservations.Add(new Reservation(10, 3, new DateTime(2026, 11, 10), new DateTime(2026, 11, 14), 560, ReservationStatus.Finished));
 
 
-            var hotel = new Hotel(rooms, reservations, users, employees, new List<Shift>());
+            var hotel = new Hotel(rooms, reservations, users, staffMembers, new List<Shift>());
             var app = new HotelApp(hotel);
             app.StartHotelApp();
         }
