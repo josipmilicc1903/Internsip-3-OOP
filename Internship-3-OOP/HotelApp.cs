@@ -9,8 +9,8 @@ internal class HotelApp
     ReservationManagment _reservationManagment;
 
     RoomManagment _roomManagment;
-    //class favorites
-    //static class Menus (not in hotelApp)
+
+    StaffManagment _staffManagment;
 
     public HotelApp(Hotel hotel)
     {
@@ -18,6 +18,7 @@ internal class HotelApp
         _questManagment = new QuestManagment(_hotel);
         _reservationManagment = new ReservationManagment(_hotel);
         _roomManagment = new RoomManagment(_hotel);
+        _staffManagment = new StaffManagment(_hotel);
     }
 
     public void StartHotelApp()
@@ -40,6 +41,7 @@ internal class HotelApp
                     break;
 
                 case ("4"):
+                    _staffManagment.RunStaffManagment();
                     break;
 
                 case ("5"):

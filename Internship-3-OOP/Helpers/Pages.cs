@@ -158,6 +158,25 @@
             return option;
         }
 
+        public static string StaffManagmentPage()
+        {
+            string template = """
+                Staff Managment
+
+                1 - List all shifts
+
+                2 - Create new shift
+
+                3 - Add new staff
+
+                4 - Back to main menu
+
+                """;
+
+            string option = InputHelpers.ReturnInput(template);
+            return option;
+        }
+
 
     }
 }
