@@ -27,11 +27,11 @@ namespace Internship_3_OOP
 
 
             List<Staff> staffMembers = new List<Staff>();
-            staffMembers.Add(new Staff("Marijan", "Mrkonjic", new DateOnly(2002, 2, 2), GenderType.Male, "Receptionist"));
-            staffMembers.Add(new Staff("Petra", "Kovacevic", new DateOnly(1998, 6, 14), GenderType.Female, "Cleaner"));
-            staffMembers.Add(new Staff("Ante", "Peric", new DateOnly(1995, 9, 21), GenderType.Male, "Chef"));
-            staffMembers.Add(new Staff("Luka", "Maric", new DateOnly(1999, 3, 17), GenderType.Male, "Cleaner"));
-            staffMembers.Add(new Staff("Ana", "Basic", new DateOnly(2001, 8, 25), GenderType.Female, "Chef"));
+            staffMembers.Add(new Staff("Marijan", "Mrkonjic", new DateOnly(2002, 2, 2), GenderType.Male, JobType.Chef));
+            staffMembers.Add(new Staff("Petra", "Kovacevic", new DateOnly(1998, 6, 14), GenderType.Female, JobType.HouseKeeper));
+            staffMembers.Add(new Staff("Ante", "Peric", new DateOnly(1995, 9, 21), GenderType.Male, JobType.Chef));
+            staffMembers.Add(new Staff("Luka", "Maric", new DateOnly(1999, 3, 17), GenderType.Male, JobType.HouseKeeper));
+            staffMembers.Add(new Staff("Ana", "Basic", new DateOnly(2001, 8, 25), GenderType.Female, JobType.Chef));
 
 
             List<Reservation> reservations = new List<Reservation>();

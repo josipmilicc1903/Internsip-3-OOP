@@ -12,15 +12,15 @@ namespace Internship_3_OOP.Models
         public DateOnly Birthdate { get; init; }
         public GenderType Gender { get; init; }
 
-        public string JobType { get; set; }
+        public JobType Job { get; set; }
 
-        public Staff(string firstName, string lastName, DateOnly birthdate, GenderType gender, string jobType)
+        public Staff(string firstName, string lastName, DateOnly birthdate, GenderType gender,  JobType job)
         {
             FirstName = firstName;
             Lastname = lastName;
             Birthdate = birthdate;
             Gender = gender;
-            JobType = jobType;
+            Job = job;
         }
 
     }
