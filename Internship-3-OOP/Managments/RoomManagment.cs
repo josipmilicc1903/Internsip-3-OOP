@@ -153,6 +153,8 @@ namespace Internship_3_OOP.Managments
             if (!InputHelpers.IsVerified("delete", "room"))
                 return;
 
+
+            _hotel.Reservations.RemoveAll(r => r.RoomId == room.Id);
             _hotel.Rooms.Remove(room);
             Console.WriteLine("\nRoom has been sucesfully deleted");
             
@@ -183,7 +185,7 @@ namespace Internship_3_OOP.Managments
             if (!InputHelpers.IsVerified("delte", "room"))
                 return;
 
-            
+            _hotel.Reservations.RemoveAll(r => r.RoomId == room.Id);
             _hotel.Rooms.Remove(room);
             Console.WriteLine("\nRoom is succesfully deleted");
 
