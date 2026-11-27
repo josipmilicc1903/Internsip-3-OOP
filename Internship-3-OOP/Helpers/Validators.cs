@@ -189,5 +189,10 @@ namespace Internship_3_OOP.Helpers
             return false;
         }
 
+        public static bool DoesRoomIdEixstsInList(List<Room> rooms, int roomId)
+        {
+           return rooms.Any(r => r.Id == roomId);
+        }
+
     }
 }

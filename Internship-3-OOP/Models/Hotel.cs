@@ -104,16 +104,16 @@ namespace Internship_3_OOP.Models
 
             var roomIdlist = ReturnAvailableRoomsId(Reservations,arriveDate, leaveDate);
             PrintRoomsByIdList(roomIdlist);
-            (bool isTrue, int roomId) = InputHelpers.ChooseRoomIdInput();
+            (bool isTrue, int roomId) = InputHelpers.ChooseRoomIdInput("creating","reservation");
+
+            if (!isTrue)
+                return false;
 
             if (!roomIdlist.Contains(roomId))
             {
                 Console.WriteLine("\nError, you have not chose available Id");
                 return false;
             }
-
-            if (!isTrue)
-                return false;
 
             room = Rooms.FirstOrDefault(r => r.Id == roomId);
 

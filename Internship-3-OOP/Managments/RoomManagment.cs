@@ -116,6 +116,7 @@ namespace Internship_3_OOP.Managments
                         break;
 
                     case ("2"):
+                        DeleteRoomById();
                         break;
 
                     case ("3"):
@@ -155,6 +156,37 @@ namespace Internship_3_OOP.Managments
             _hotel.Rooms.Remove(room);
             Console.WriteLine("\nRoom has been sucesfully deleted");
             
+        }
+
+        public void DeleteRoomById()
+        {
+            PrintAllRooms();
+
+            (bool isTrue,int roomId) = InputHelpers.ChooseRoomIdInput("deleting","room");
+
+            if (!isTrue)
+                return;
+
+            if (!Validators.DoesRoomIdEixstsInList(_hotel.Rooms, roomId)){
+                Console.WriteLine("\nError, entered wrong room id");
+                return;
+            }
+
+            var room = _hotel.GetRoomFromId(roomId);
+
+            if (Validators.HasRoomReservationStatus(_hotel.Reservations, room.Id, Enums.ReservationStatus.Confirmed))
+            {
+                Console.WriteLine("\nError, room has confirmed reservation");
+                return;
+            }
+
+            if (!InputHelpers.IsVerified("delte", "room"))
+                return;
+
+            
+            _hotel.Rooms.Remove(room);
+            Console.WriteLine("\nRoom is succesfully deleted");
+
         }
 
 

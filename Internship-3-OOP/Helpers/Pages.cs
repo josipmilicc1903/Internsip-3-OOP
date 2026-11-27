@@ -148,7 +148,7 @@
 
                 1 - Delete by Room Number
 
-                2 - Delete by Category
+                2 - Delete by Id
 
                 3 - Back 
 
