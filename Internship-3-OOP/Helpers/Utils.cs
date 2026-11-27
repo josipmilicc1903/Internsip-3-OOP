@@ -21,5 +21,13 @@ namespace Internship_3_OOP.Helpers
             Console.WriteLine("\n");
         }
 
+        public static void PrintAllShiftNames(List<ShiftName> shiftNameList)
+        {
+            Console.Write("\n\nJob list: ");
+            foreach (var job in shiftNameList)
+                Console.Write($"{job}  ");
+            Console.WriteLine("\n");
+        }
+
     }
 }

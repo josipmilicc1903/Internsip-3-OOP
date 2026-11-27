@@ -23,9 +23,14 @@ namespace Internship_3_OOP.Models
             Job = job;
         }
 
-        public void PrintStaff()
+        public void PrintStaff(bool showId = false)
         {
-            Console.WriteLine($"{Job}: {FirstName} {Lastname} ({Birthdate})");
+            if(showId)
+                Console.WriteLine($"Id:{Id}  {Job}: {FirstName} {Lastname} ({Birthdate})");
+
+            else
+                Console.WriteLine($"{Job}: {FirstName} {Lastname} ({Birthdate})");
+
         }
 
     }

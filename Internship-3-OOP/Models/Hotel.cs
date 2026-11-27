@@ -231,7 +231,118 @@ namespace Internship_3_OOP.Models
 
         }
 
-        
+        public void PrintStaffList(List<Staff> staffList,bool showId = false)
+        {
+            foreach(var staff in staffList)
+            {
+                staff.PrintStaff(showId);
+            }
+        }
+
+        public bool TryGetStaffs(out List<int> staffIds)
+        {
+            staffIds = new List<int>();
+
+            if (!ChooseReceptionist(staffIds))
+                return false;
+
+            if (!ChooseHouseKeeper(staffIds))
+                return false;
+
+            if (!ChooseChef(staffIds))
+                return false;
+
+            return true;
+        }
+
+
+
+        public bool ChooseReceptionist(List<int> staffIds)
+        {
+            PrintStaffList(StaffMembers.Where(s => s.Job == JobType.Receptionist).ToList(), true);
+            if (!InputHelpers.InputStaffId(out int staffIdRec, JobType.Receptionist))
+                return false;
+
+            if (!(StaffMembers.Any(s => s.Job == JobType.Receptionist && s.Id == staffIdRec) && !staffIds.Contains(staffIdRec)))
+            {
+                Console.WriteLine("\nError,entered wrong Id");
+                return false;
+            }
+            staffIds.Add(staffIdRec);
+            return true;
+        }
+
+        public bool ChooseHouseKeeper(List<int> staffIds)
+        {
+            for (int i = 0; i < 2; i++)
+            {
+                PrintStaffList(StaffMembers.Where(s => s.Job == JobType.HouseKeeper && !staffIds.Contains(s.Id)).ToList(), true);
+                if (!InputHelpers.InputStaffId(out int staffIdHk, JobType.HouseKeeper))
+                    return false;
+
+                if (!(StaffMembers.Any(s => s.Job == JobType.HouseKeeper && s.Id == staffIdHk) && !staffIds.Contains(staffIdHk)))
+                {
+                    Console.WriteLine("\nError,entered wrong Id");
+                    return false;
+                }
+
+                staffIds.Add(staffIdHk);
+            }
+            return true;
+        }
+
+        public bool ChooseChef(List<int> staffIds)
+        {
+            PrintStaffList(StaffMembers.Where(s => s.Job == JobType.Chef).ToList(), true);
+            if (!InputHelpers.InputStaffId(out int staffIdChef, JobType.Chef))
+                return false;
+
+            if (!(StaffMembers.Any(s => s.Job == JobType.Chef && s.Id == staffIdChef) && !staffIds.Contains(staffIdChef)))
+            {
+                Console.WriteLine("\nError,entered wrong Id");
+                return false;
+            }
+            staffIds.Add(staffIdChef);
+            return true;
+
+        }
+
+        public bool TryGetDateForShift(out DateOnly date)
+        {
+            date = default;
+            Console.Write("Input shift Date: ");
+            string strDate = Console.ReadLine();
+
+            if (!Validators.IsGoodDateInput(strDate, out date))
+                return false;
+
+            if (Validators.IsPastDate(date))
+            {
+                Console.WriteLine("\nError, cannot create shift on past date");
+                return false;
+            }
+
+            return true;
+        }
+
+        public bool TryGetShiftName(out ShiftName shift,DateOnly date)
+        {
+            shift = default;
+
+            if (!InputHelpers.InputShiftName(out ShiftName shiftName))
+                return false;
+
+            if(Shifts.Any(s => s.ShiftDate == date && s.ShiftName == shiftName))
+            {
+                Console.WriteLine("\nError, shift already exists");
+                return false;
+            }
+
+            shift = shiftName;
+            return true;
+
+        }
+
 
     }
 }

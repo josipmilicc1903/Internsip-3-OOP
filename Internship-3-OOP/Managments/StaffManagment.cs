@@ -29,6 +29,7 @@ namespace Internship_3_OOP.Managments
                         break;
 
                     case ("2"):
+                        CreateNewShift();
                         break;
 
                     case ("3"):
@@ -58,7 +59,23 @@ namespace Internship_3_OOP.Managments
 
         public void CreateNewShift()
         {
-            
+            if (!_hotel.TryGetDateForShift(out DateOnly date))
+                return;
+
+            if (!_hotel.TryGetShiftName(out ShiftName shiftName, date))
+                return;
+
+            if (!_hotel.TryGetStaffs(out List<int> staffIds))
+                return;
+
+            if (!InputHelpers.IsVerified("create", "shift"))
+                return;
+
+            var shift = new Shift(shiftName, date, staffIds);
+
+            _hotel.Shifts.Add(shift);
+
+            Console.WriteLine("\nShift succesfully created");
         }
 
         public void AddNewStaffMember()
@@ -71,6 +88,7 @@ namespace Internship_3_OOP.Managments
 
             if (!InputHelpers.IsVerified("add", "staff"))
                 return;
+
 
             Staff staff = new Staff(dataList[0], dataList[1], data.birthDate, data.gender, data.jobType);
             _hotel.StaffMembers.Add(staff);

@@ -271,5 +271,36 @@ namespace Internship_3_OOP.Helpers
             return true;
         }
 
+        public static bool InputStaffId(out int staffId,JobType job)
+        {
+            Console.Write($"\nInput {job} Staff Id or Q to quit: ");
+            string strStaffId = Console.ReadLine();
+            Console.WriteLine("");
+
+            if (!int.TryParse(strStaffId, out staffId))
+            {
+                Console.WriteLine("\nExiting, didnt entered Id");
+                return false;
+            }
+            return true;
+        }
+
+        public static bool InputShiftName(out ShiftName shiftName)
+        {
+            List<ShiftName> shiftNames = Enum.GetValues<ShiftName>().ToList();
+            Utils.PrintAllShiftNames(shiftNames);
+
+            Console.Write("\nInput shift name: ");
+            string strShiftName = Console.ReadLine();
+
+            if (!Enum.TryParse<ShiftName>(strShiftName, true, out shiftName) || !Enum.IsDefined(shiftName))
+            {
+                Console.WriteLine("\nError, you entered non existent shift name");
+                return false;
+            }
+
+            return true;
+        }
+
     }
 }
