@@ -194,5 +194,16 @@ namespace Internship_3_OOP.Helpers
            return rooms.Any(r => r.Id == roomId);
         }
 
+        public static bool HasUserShift(List<Shift> shifts,DateOnly date,List <int> staffIds)
+        {
+            var list = shifts.Where(s => s.ShiftDate == date).ToList();
+            foreach( var shift in list)
+            {
+                if (shift.StaffMembersId.Any(x => staffIds.Contains(x)))
+                    return true;
+            }
+            return false;
+        }
+
     }
 }

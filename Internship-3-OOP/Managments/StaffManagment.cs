@@ -68,6 +68,12 @@ namespace Internship_3_OOP.Managments
             if (!_hotel.TryGetStaffs(out List<int> staffIds))
                 return;
 
+            if (Validators.HasUserShift(_hotel.Shifts, date, staffIds))
+            {
+                Console.WriteLine("Error, Worker already works shift that day");
+                return;
+            }
+
             if (!InputHelpers.IsVerified("create", "shift"))
                 return;
 

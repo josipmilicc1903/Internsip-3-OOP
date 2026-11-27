@@ -90,7 +90,7 @@
 
                 3 - Search reservation
 
-                4 - Edit reservaion
+                4 - Edit reservation
 
                 5 - delete reservation
 
