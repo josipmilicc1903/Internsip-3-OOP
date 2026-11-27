@@ -4,7 +4,7 @@ using Internship_3_OOP.Enums;
 
 namespace Internship_3_OOP.Models
 {
-    internal class Employee : Entity
+    internal class Staff : Entity
     {
         public string FirstName { get; init; }
         public string Lastname { get; init; }
@@ -14,7 +14,7 @@ namespace Internship_3_OOP.Models
 
         public string JobType { get; set; }
 
-        public Employee(string firstName, string lastName, DateOnly birthdate, GenderType gender, string jobType)
+        public Staff(string firstName, string lastName, DateOnly birthdate, GenderType gender, string jobType)
         {
             FirstName = firstName;
             Lastname = lastName;

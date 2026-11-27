@@ -7,13 +7,13 @@ namespace Internship_3_OOP.Models
         public ShiftName ShiftName { get; init; }
 
         public DateOnly ShiftDate { get; init; }
-        public List<int> EmployeesId { get; set; } = new List<int>();
+        public List<int> StaffMembersId { get; set; } = new List<int>();
 
-        public Shift(ShiftName name, DateOnly shiftDate, List<int> employeeId)
+        public Shift(ShiftName name, DateOnly shiftDate, List<int> staffMembersId)
         {
             ShiftName = name;
             ShiftDate = shiftDate;
-            EmployeesId = employeeId;
+            StaffMembersId = staffMembersId;
         }
 
     }

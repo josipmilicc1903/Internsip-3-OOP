@@ -25,13 +25,13 @@ namespace Internship_3_OOP
             users.Add(new User("Andro", "Peric", new DateOnly(2002, 11, 5), "andro.peric@gmail.com", "andro123"));
             users.Add(new User("Marin", "Basic", new DateOnly(1995, 4, 23), "marin.basic@gmail.com", "marin123"));
 
-            
-            List<Employee> employees = new List<Employee>();
-            employees.Add(new Employee("Marijan", "Mrkonjic", new DateOnly(2002, 2, 2), GenderType.Male, "Receptionist"));
-            employees.Add(new Employee("Petra", "Kovacevic", new DateOnly(1998, 6, 14), GenderType.Female, "Cleaner"));
-            employees.Add(new Employee("Ante", "Peric", new DateOnly(1995, 9, 21), GenderType.Male, "Chef"));
-            employees.Add(new Employee("Luka", "Maric", new DateOnly(1999, 3, 17), GenderType.Male, "Cleaner"));
-            employees.Add(new Employee("Ana", "Basic", new DateOnly(2001, 8, 25), GenderType.Female, "Chef"));
+
+            List<Staff> staff = new List<Staff>();
+            staff.Add(new Staff("Marijan", "Mrkonjic", new DateOnly(2002, 2, 2), GenderType.Male, "Receptionist"));
+            staff.Add(new Staff("Petra", "Kovacevic", new DateOnly(1998, 6, 14), GenderType.Female, "Cleaner"));
+            staff.Add(new Staff("Ante", "Peric", new DateOnly(1995, 9, 21), GenderType.Male, "Chef"));
+            staff.Add(new Staff("Luka", "Maric", new DateOnly(1999, 3, 17), GenderType.Male, "Cleaner"));
+            staff.Add(new Staff("Ana", "Basic", new DateOnly(2001, 8, 25), GenderType.Female, "Chef"));
 
 
             List<Reservation> reservations = new List<Reservation>();
